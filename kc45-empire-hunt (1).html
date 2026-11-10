@@ -1,0 +1,764 @@
+<title>KC 4.5 Empire Hunt</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IM+Fell+English+SC&display=swap">
+<style>
+/* Layout: an atlas page. Graticule header, the starter claim pinned like a map title, three numbered stages, clue cards in a two-column grid. */
+:root {
+  --paper: #EDF1F4;
+  --surface: #FFFFFF;
+  --ink: #13213A;
+  --muted: #4B5A6E;
+  --line: #C6D0DA;
+  --accent: #1D4E89;
+  --accent-on: #FFFFFF;
+  --accent-soft: #DCE7F3;
+  --qing: #E0B03A;
+  --qing-on: #2A1E00;
+  --qing-soft: #F6EBCB;
+  --qing-text: #6A4C00;
+  --russia: #2E6B52;
+  --russia-on: #FFFFFF;
+  --russia-soft: #D6E9DE;
+  --russia-text: #22553F;
+  --good: #1D7443;
+  --bad: #A1302A;
+  --grid: rgba(29, 78, 137, 0.09);
+  --display: "IM Fell English SC", "Iowan Old Style", Georgia, serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0E151F; --surface: #16202C; --ink: #E3E9EF; --muted: #9DACBD; --line: #2B3949;
+    --accent: #82B4EC; --accent-on: #0E151F; --accent-soft: #1C2D42;
+    --qing: #E0B03A; --qing-on: #2A1E00; --qing-soft: #3A2E10; --qing-text: #F0D27A;
+    --russia: #5FB08A; --russia-on: #0B1A13; --russia-soft: #16332A; --russia-text: #93D6B4;
+    --good: #5CC48A; --bad: #F08A80; --grid: rgba(130, 180, 236, 0.08);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0E151F; --surface: #16202C; --ink: #E3E9EF; --muted: #9DACBD; --line: #2B3949;
+  --accent: #82B4EC; --accent-on: #0E151F; --accent-soft: #1C2D42;
+  --qing: #E0B03A; --qing-on: #2A1E00; --qing-soft: #3A2E10; --qing-text: #F0D27A;
+  --russia: #5FB08A; --russia-on: #0B1A13; --russia-soft: #16332A; --russia-text: #93D6B4;
+  --good: #5CC48A; --bad: #F08A80; --grid: rgba(130, 180, 236, 0.08);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: clamp(17px, 0.6vw + 13px, 19px);
+  line-height: 1.55;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--paper);
+}
+.wrap {
+  max-width: 1100px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: var(--accent); }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Header with graticule */
+.top {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  border-bottom: 1px solid var(--line);
+}
+.top .wrap { padding-block: 28px 22px; display: grid; gap: 6px; }
+.eyebrow {
+  font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700;
+}
+.top h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.05; }
+.top .sub { color: var(--muted); font-size: 1.05rem; }
+
+/* Pinned claim */
+.claim-bar { background: var(--accent); color: var(--accent-on); z-index: 5; }
+.claim-bar .wrap { padding-block: 12px; display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+.claim-bar .label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; opacity: 0.85; }
+.claim-bar q { font-size: 1.08rem; font-weight: 700; min-width: 0; flex: 1 1 320px; }
+@media (min-width: 760px) {
+  .claim-bar { position: sticky; top: env(safe-area-inset-top, 0px); }
+}
+
+/* Tabs */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; padding-block: 18px 6px; }
+.tab {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 999px;
+  padding: 8px 18px; cursor: pointer; font-weight: 700; display: inline-flex; gap: 10px; align-items: center;
+}
+.tab .n { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.tab[aria-selected="true"] .n { color: var(--paper); opacity: 0.75; }
+
+main { padding-block: 10px 48px; }
+.panel { display: grid; gap: 22px; }
+.panel > h2 { font-family: var(--display); font-weight: 400; font-size: clamp(1.7rem, 3vw, 2.2rem); }
+
+/* Info strip */
+.kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.kit > div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.kit h3 { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.cols { font-family: var(--mono); font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 6px; }
+.cols span { border: 1px solid var(--line); border-radius: 4px; padding: 2px 8px; background: var(--paper); }
+
+/* Code word */
+.code { display: grid; gap: 10px; }
+.code-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end; }
+.tile {
+  width: 58px; display: grid; justify-items: center; gap: 4px;
+}
+.tile b {
+  width: 58px; height: 64px; display: grid; place-items: center;
+  font-family: var(--display); font-size: 2.1rem; font-weight: 400;
+  border: 2px dashed var(--line); border-radius: 8px; background: var(--surface); color: transparent;
+  transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+}
+.tile small { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tile.qing b { background: var(--qing); border: 2px solid var(--qing); color: var(--qing-on); }
+.tile.russia b { background: var(--russia); border: 2px solid var(--russia); color: var(--russia-on); }
+.tile.both b {
+  background: var(--ink); color: var(--paper); border: 2px solid var(--ink);
+  box-shadow: inset 0 6px 0 var(--qing), inset 0 -6px 0 var(--russia);
+}
+.score { margin-left: auto; text-align: right; }
+.score .big { font-family: var(--mono); font-size: 1.6rem; font-variant-numeric: tabular-nums; font-weight: 500; }
+.score .small { font-size: 0.85rem; color: var(--muted); }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+
+/* Clue cards */
+.clues { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px; align-items: start; }
+.clue {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 18px; display: grid; gap: 12px; align-content: start; min-width: 0;
+}
+.clue.qing { border-color: var(--qing); box-shadow: inset 0 4px 0 var(--qing); }
+.clue.russia { border-color: var(--russia); box-shadow: inset 0 4px 0 var(--russia); }
+.clue.both { border-color: var(--ink); box-shadow: inset 0 4px 0 var(--ink); }
+.clue-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.year { font-family: var(--mono); font-weight: 500; font-size: 1.15rem; background: var(--accent-soft); color: var(--accent); padding: 2px 10px; border-radius: 6px; }
+.num { color: var(--muted); font-size: 0.85rem; }
+.chip { margin-left: auto; font-size: 0.8rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+.chip.qing { background: var(--qing-soft); color: var(--qing-text); }
+.chip.russia { background: var(--russia-soft); color: var(--russia-text); }
+.chip.both { background: var(--accent-soft); color: var(--accent); }
+.clue-text { font-size: 1.08rem; }
+.answer { display: flex; gap: 8px; flex-wrap: wrap; }
+.answer label { flex-basis: 100%; font-size: 0.85rem; color: var(--muted); font-weight: 700; }
+.answer input {
+  flex: 1 1 200px; min-width: 0; padding: 10px 12px; border: 2px solid var(--line);
+  border-radius: 8px; background: var(--paper);
+}
+.answer input:focus { border-color: var(--accent); outline: none; }
+.answer input[readonly] { border-style: solid; font-weight: 700; }
+.btn {
+  border: 0; border-radius: 8px; padding: 10px 18px; font-weight: 700; cursor: pointer;
+  background: var(--accent); color: var(--accent-on);
+}
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); padding: 6px 12px; font-size: 0.9rem; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; }
+.feedback { min-height: 1.4em; font-size: 0.95rem; }
+.feedback.bad { color: var(--bad); }
+.feedback.hint { color: var(--muted); }
+.feedback.good { color: var(--good); font-weight: 700; }
+.solved { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
+.fact { font-size: 1rem; }
+.where { display: flex; gap: 10px 16px; flex-wrap: wrap; align-items: baseline; font-size: 0.92rem; color: var(--muted); }
+.coords { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--ink); }
+.then-now { font-size: 0.92rem; color: var(--muted); }
+
+.done {
+  border: 2px solid var(--ink); border-radius: 12px; padding: 20px; background: var(--surface);
+  display: grid; gap: 10px;
+}
+.done h3 { font-family: var(--display); font-weight: 400; font-size: 2.2rem; letter-spacing: 0.12em; }
+.foot-tools { display: flex; justify-content: flex-end; }
+
+/* Claim panel */
+.big-claim {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px;
+  display: grid; gap: 8px;
+}
+.big-claim q { font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.25; }
+.big-claim .src { font-size: 0.85rem; color: var(--muted); }
+.step { display: grid; gap: 12px; }
+.step h3 { font-size: 1.15rem; display: flex; gap: 10px; align-items: baseline; }
+.step h3 .n { font-family: var(--mono); color: var(--muted); font-size: 0.95rem; }
+.positions { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.pos {
+  text-align: left; border: 2px solid var(--line); background: var(--surface); border-radius: 10px;
+  padding: 14px 16px; cursor: pointer; display: grid; gap: 4px;
+}
+.pos strong { font-size: 1.1rem; }
+.pos span { font-size: 0.9rem; color: var(--muted); }
+.pos[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.frame {
+  background: var(--paper); border: 1px dashed var(--line); border-radius: 8px; padding: 10px 14px;
+  font-family: var(--mono); font-size: 0.92rem;
+}
+.toolkit { display: grid; gap: 10px; counter-reset: q; padding: 0; margin: 0; list-style: none; }
+.toolkit li {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px;
+  display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: baseline;
+}
+.toolkit li::before { counter-increment: q; content: counter(q); font-family: var(--mono); color: var(--accent); font-weight: 500; }
+.toolkit li.focus { border: 2px solid var(--accent); }
+.starters { display: flex; gap: 8px; flex-wrap: wrap; }
+.starters span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 0.92rem; }
+
+/* Homework panel */
+.hw-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+.hw-meta span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 0.92rem; font-weight: 700; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.95rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td.ex { font-style: italic; color: var(--muted); }
+.parts { display: grid; gap: 12px; }
+.part {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px;
+  display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: start;
+}
+.part .letter { font-family: var(--display); font-size: 1.8rem; line-height: 1; color: var(--accent); }
+.part h3 { font-size: 1.08rem; margin: 0; }
+.part ol { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.part .marks { font-family: var(--mono); font-size: 0.85rem; background: var(--accent-soft); color: var(--accent); border-radius: 6px; padding: 3px 8px; white-space: nowrap; }
+.part > div { min-width: 0; display: grid; gap: 8px; align-content: start; }
+.prompt-box { border: 2px solid var(--accent); border-radius: 12px; background: var(--surface); padding: 18px 20px; display: grid; gap: 8px; }
+.prompt-box .label { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+.prompt-box .prompt { font-family: var(--display); font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.3; }
+.prompt-box .src { font-size: 0.85rem; color: var(--muted); }
+.terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 16px; margin: 6px 0 0; border-top: 1px solid var(--line); padding-top: 10px; }
+.terms div { min-width: 0; }
+.terms dt { font-weight: 700; }
+.terms dd { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.task-head { font-family: var(--display); font-weight: 400; font-size: clamp(1.4rem, 2.6vw, 1.8rem); }
+.rules { border: 2px solid var(--ink); border-radius: 12px; padding: 18px; background: var(--surface); display: grid; gap: 10px; }
+.rules h3 { font-size: 1.1rem; }
+.rules ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.note { font-size: 0.92rem; color: var(--muted); }
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 16px 28px; font-size: 0.82rem; color: var(--muted); }
+
+@media (max-width: 520px) {
+  .score { margin-left: 0; text-align: left; flex-basis: 100%; }
+  .part { grid-template-columns: auto 1fr; }
+  .part .marks { grid-column: 2; justify-self: start; }
+  .tile, .tile b { width: 36px; }
+  .tile b { height: 46px; font-size: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile b { transition: none; }
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Pre-AP World History and Geography · Key Concept 4.5</p>
+    <h1>Empire Hunt</h1>
+    <p class="sub">Land-Based Empires: Early Modern China and Russia</p>
+  </div>
+</header>
+
+<div class="claim-bar" role="note" aria-label="Starter claim">
+  <div class="wrap">
+    <span class="label">Starter claim</span>
+    <q>China and Russia followed completely different political policies during the early modern period.</q>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Stages">
+    <button class="tab" role="tab" id="tab-hunt" aria-controls="panel-hunt" data-tab="hunt"><span class="n">1</span>Empire Hunt</button>
+    <button class="tab" role="tab" id="tab-claim" aria-controls="panel-claim" data-tab="claim"><span class="n">2</span>The Claim</button>
+    <button class="tab" role="tab" id="tab-homework" aria-controls="panel-homework" data-tab="homework"><span class="n">3</span>Homework</button>
+  </nav>
+</div>
+
+<main class="wrap">
+
+  <!-- 1 HUNT -->
+  <section class="panel" id="panel-hunt" role="tabpanel" aria-labelledby="tab-hunt">
+    <h2>Find eight places that built two empires</h2>
+
+    <div class="kit">
+      <div>
+        <h3>You need</h3>
+        <p>Your Lesson 24 &amp; 25 handout, section <strong>4.5-Intro</strong>: the maps in <strong>Source 1</strong> (Qing China) and <strong>Source 3</strong> (Russia). Every answer is labelled on one of them.</p>
+      </div>
+      <div>
+        <h3>In your notebook</h3>
+        <p>Draw this table and add a row for each place you find.</p>
+        <p class="cols" style="margin-top:8px"><span>Year</span><span>Place</span><span>Qing or Russia?</span><span>What happened (your words)</span></p>
+      </div>
+    </div>
+
+    <div class="code" aria-label="Code word">
+      <div class="code-row" id="tiles"></div>
+      <div class="legend">
+        <span><i style="background:var(--qing)"></i>Qing China</span>
+        <span><i style="background:var(--russia)"></i>Russia</span>
+        <span>Each place you find unlocks one letter of the code word.</span>
+      </div>
+    </div>
+
+    <div class="clues" id="clues"></div>
+
+    <div class="done" id="done" hidden>
+      <h3>CONQUEST</h3>
+      <p>Both empires grew by conquest. But the Qing doubled the size of China by conquest <strong>and one other method</strong>.</p>
+      <p>Find it in <strong>Content Summary 4.5.A</strong>, the page after the cover of your handout. What it means is part of your homework (Task A3).</p>
+      <div><button class="btn" type="button" data-go="claim">Go to stage 2: The Claim</button></div>
+    </div>
+
+    <div class="foot-tools"><button class="btn ghost" type="button" id="reset">Start the hunt again</button></div>
+  </section>
+
+  <!-- 2 CLAIM -->
+  <section class="panel" id="panel-claim" role="tabpanel" aria-labelledby="tab-claim" hidden>
+    <h2>Test the starter claim</h2>
+
+    <div class="big-claim">
+      <q>China and Russia followed completely different political policies during the early modern period.</q>
+      <p class="src">Starter claim for Key Concept 4.5. You will come back to it at the end of the topic.</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">Step 1</span>Where do you stand today?</h3>
+      <div class="positions" role="group" aria-label="Your position">
+        <button class="pos" type="button" data-pos="support" aria-pressed="false"><strong>Support</strong><span>The claim is right as it is.</span></button>
+        <button class="pos" type="button" data-pos="modify" aria-pressed="false"><strong>Modify</strong><span>Partly right. It needs changing.</span></button>
+        <button class="pos" type="button" data-pos="refute" aria-pressed="false"><strong>Refute</strong><span>The claim is wrong.</span></button>
+      </div>
+      <p>Write in your notebook:</p>
+      <p class="frame">My position: ______ because the row for ______ (year) shows that ______.</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">Step 2</span>What do you need to find out?</h3>
+      <ol class="toolkit">
+        <li>What terms or details do you need to learn more about to understand this claim?</li>
+        <li class="focus"><span><strong>What questions do you need to answer to evaluate this claim?</strong> Write one question in your notebook. Your teacher will collect questions for the board.</span></li>
+        <li>What sources or evidence would be most useful in answering these questions?</li>
+      </ol>
+      <div class="starters" aria-label="Question starters">
+        <span>Did both empires …?</span>
+        <span>Why did … ?</span>
+        <span>How did the Qing … while Russia … ?</span>
+        <span>Who … ?</span>
+      </div>
+      <p class="note">Write one question from the board at the top of tonight’s homework. On Friday, check: did your sources answer it?</p>
+    </div>
+
+    <div><button class="btn" type="button" data-go="homework">Go to stage 3: Homework</button></div>
+  </section>
+
+  <!-- 3 HOMEWORK -->
+  <section class="panel" id="panel-homework" role="tabpanel" aria-labelledby="tab-homework" hidden>
+    <h2>Homework 5: Tasks A and B</h2>
+    <div class="hw-meta">
+      <span>Due Friday 13 November</span>
+      <span>Handwritten in your notebook</span>
+      <span>10 marks</span>
+    </div>
+
+    <p>These are Tasks A and B of a Performance Task. On Friday you will use them to write <strong>Task C</strong> in class. Do not write a thesis or paragraphs at home.</p>
+
+    <div class="prompt-box">
+      <span class="label">The prompt</span>
+      <p class="prompt">Compare the territorial expansion and foreign policies of early modern China and Russia.</p>
+      <p class="src">Learning Objective 4.5</p>
+      <dl class="terms">
+        <div><dt>territorial expansion</dt><dd>growing by taking new land</dd></div>
+        <div><dt>foreign policy</dt><dd>how a state deals with other states and peoples</dd></div>
+        <div><dt>tribute</dt><dd>gifts a ruler sends to a stronger ruler to show respect or loyalty</dd></div>
+      </dl>
+    </div>
+
+    <p><strong>Use seven sources from your handout:</strong> Sources 1 to 4 (section 4.5-Intro), Source 8 (4.5-B), and Sources 9 and 10 (4.5-C). A real Performance Task also has seven. Keep Sources 5 to 7, the paintings, for Friday.</p>
+
+    <h3 class="task-head">Task A: Analyse the prompt and sources</h3>
+    <div class="parts">
+      <div class="part">
+        <span class="letter">A1</span>
+        <div>
+          <h3>Analyse the prompt</h3>
+          <p>Copy the prompt and underline the key words. Write the topic in your own words. List two things you already know about it. Today’s Empire Hunt counts.</p>
+        </div>
+        <span class="marks">1 mark</span>
+      </div>
+      <div class="part">
+        <span class="letter">A2</span>
+        <div>
+          <h3>Source chart</h3>
+          <p>Draw this chart with one row for each of the seven sources. The Source 3 row is done for you from today’s hunt.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Source</th><th>What it shows about expansion or foreign policy</th><th>Evidence from the source: a detail, or up to 10 exact words</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ex">3 (map)</td>
+                  <td class="ex">Russia grew mostly eastwards, across Siberia to the Pacific.</td>
+                  <td class="ex">The large yellow area on the key: “gained by the first czars of the Romanov Dynasty”</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">3 marks: all six other rows accurate. 2 marks: four or five. 1 mark: two or three.</p>
+        </div>
+        <span class="marks">3 marks</span>
+      </div>
+      <div class="part">
+        <span class="letter">A3</span>
+        <div>
+          <h3>Related details from outside the sources</h3>
+          <p>Add a last row with two facts that are <strong>not</strong> in Sources 1 to 10. Write where you found each one.</p>
+          <ol>
+            <li><strong>The tribute system.</strong> Content Summary 4.5.A says the Qing grew through “tribute-based diplomacy”, and in Source 9 Qianlong says kings “offered us their costly tribute”. Neither explains how it worked. Use <strong>one real source outside the handout</strong>: what was the tribute system, how did it help the Qing deal with their neighbours, and did Vietnam take part?</li>
+            <li><strong>One more fact of your choice</strong>, for example the Treaty of Nerchinsk (1689) or the founding of St Petersburg (1703). Content Summary 4.5 counts as a source for this one.</li>
+          </ol>
+        </div>
+        <span class="marks">2 marks</span>
+      </div>
+    </div>
+
+    <h3 class="task-head">Task B: Build the thesis from evidence</h3>
+    <div class="parts">
+      <div class="part">
+        <span class="letter">B1</span>
+        <div>
+          <h3>Sort the evidence</h3>
+          <p>Draw three columns: <strong>Qing China only</strong>, <strong>Russia only</strong> and <strong>Both</strong>. Put at least six pieces of evidence from your chart into the columns. Next to each one, write a few words on why it fits.</p>
+          <p class="note">2 marks: six or more, sorted accurately with reasons. 1 mark: four or five.</p>
+        </div>
+        <span class="marks">2 marks</span>
+      </div>
+      <div class="part">
+        <span class="letter">B2</span>
+        <div>
+          <h3>Plan your thesis</h3>
+          <p>Choose a position: <strong>(A)</strong> China and Russia expanded and dealt with other states in very similar ways, or <strong>(B)</strong> in very different ways. Write two claims that support your position, one sentence each. Then write the strongest counterclaim in one sentence.</p>
+        </div>
+        <span class="marks">1 mark</span>
+      </div>
+      <div class="part">
+        <span class="letter">B3</span>
+        <div>
+          <h3>Contextualise</h3>
+          <p>List one or two bigger developments that set the scene. Context is the bigger picture, not the question. Clue: what happened to Mongol power before these two empires grew? Look at Content Summary 4.5.A and 4.5.B.</p>
+        </div>
+        <span class="marks">1 mark</span>
+      </div>
+    </div>
+
+    <div class="rules">
+      <h3>Rules</h3>
+      <ul>
+        <li>A source has <strong>who made it</strong> (an author or organisation), <strong>a title</strong>, and <strong>a page or URL</strong> you can open.</li>
+        <li><strong>Google and ChatGPT are finders, not sources.</strong> “ChatGPT” or “Google” as a source scores zero.</li>
+        <li>You may use AI to help you find something. Then open the real source and write the fact yourself.</li>
+        <li>On Friday your partner will choose one row and ask you to show the evidence. Evidence you cannot show scores zero.</li>
+        <li>Write it by hand in your notebook. Do not send homework on Teams.</li>
+      </ul>
+    </div>
+
+    <p class="note"><strong>Optional challenge:</strong> Kollmann (Source 4) says Russia grew only from 14.1 to 16.6 million square kilometres between 1646 and 1796, but Rowe (Source 2) says the Qing more than doubled China. Does that mean Russia had stopped expanding? Use the Source 3 key and clue 2 of the hunt to explain.</p>
+    <p class="note"><strong>Friday:</strong> bring your notebook and your China and Russia handout. You will write Task C in class from your notebook. No devices.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Starter claim and Handout 4.5 sources: College Board, Pre-AP World History and Geography Teacher Resources, Key Concept 4.5. Answers are checked in this browser only; nothing is sent anywhere.</div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var CLUES = [
+    { year: 1480, letter: "C", empire: "russia",
+      text: "The prince of this city stopped paying tribute to the Mongols. His small state grew into the largest country on Earth.",
+      hint: "Source 3 map. Starts with M.",
+      name: "Moscow",
+      fact: "Ivan III ended Mongol rule over Moscow in 1480. Content Summary 4.5.B calls the Mongol state the Golden Horde. Find the 15th-century Duchy of Moscow on the Source 3 key: it was tiny.",
+      coords: "55.75° N · 37.62° E", earth: "Moscow Kremlin", maps: "55.7520,37.6175",
+      a: ["bW9zY293", "bW9za3Zh", "bXVzY292eQ==", "bWF0eGNvdmE="],
+      n: {"c3RwZXRlcnNidXJn": "Not yet: that city was built in 1703.", "c2FpbnRwZXRlcnNidXJn": "Not yet: that city was built in 1703.", "a2lldg==": "Close, but look further north-east on the Source 3 key.", "a3lpdg==": "Close, but look further north-east on the Source 3 key.", "bm92Z29yb2Q=": "Close. Look at the city in the middle of the 15th-century Duchy."} },
+    { year: 1632, letter: "O", empire: "russia",
+      text: "Cossacks built a wooden fort on the Lena River, deep in Siberia, to collect furs from the local peoples.",
+      hint: "Source 3 map. Follow the Lena River. Starts with Y.",
+      name: "Yakutsk",
+      fact: "Siberian peoples had to pay a tax in furs, called yasak. Source 8 (Hosking) calls the rush for Siberian fur a “fur fever”.",
+      coords: "62.03° N · 129.73° E", earth: "Yakutsk", maps: "62.0272,129.7319",
+      a: ["eWFrdXRzaw==", "aWFrdXRzaw==", "amFrdXRzaw==", "eWFrdXRpYQ=="],
+      n: {"aXJrdXRzaw==": "Close. Look further north, on the Lena River.", "b2tob3Rzaw==": "Too far east. Find the Lena River.", "c2liZXJpYQ==": "Right region. Now find the town on the Lena River.", "bGVuYQ==": "Right river. Now name the town on it."} },
+    { year: 1644, letter: "N", empire: "qing",
+      text: "Armies from this north-eastern homeland crossed the Great Wall, took Beijing and began more than 260 years of Qing rule over China.",
+      hint: "Source 1 map. Look for “Qing homeland” in the key. Starts with M.",
+      name: "Manchuria",
+      fact: "The Manchus were not Han Chinese. Remember this when you read Source 2.",
+      coords: "41.80° N · 123.45° E", earth: "Mukden Palace Shenyang", maps: "41.7962,123.4510",
+      place: "Shenyang (Mukden), the first Qing capital",
+      a: ["bWFuY2h1cmlh", "bWFuY2h1", "bWFuY2hhdQ==", "ZG9uZ2JlaQ==", "bm9ydGhlYXN0Y2hpbmE="],
+      n: {"YmVpamluZw==": "That is where they went, not where they came from.", "Y2hpbmE=": "Look at the key on Source 1: where is the Qing homeland?", "a29yZWE=": "Not Korea. Look just north of it."} },
+    { year: 1683, letter: "Q", empire: "qing",
+      text: "The Qing navy captured this large island off the south-east coast from a family of Ming loyalists.",
+      hint: "Source 1 map. Starts with T.",
+      name: "Taiwan",
+      fact: "The Zheng family had ruled it since 1662, after they drove out the Dutch East India Company. Look closely: Source 1 leaves Taiwan unshaded, but the Qing ruled its western plains from 1683. Maps can leave things out.",
+      coords: "23.00° N · 120.16° E", earth: "Anping Fort Tainan", maps: "23.0016,120.1606",
+      place: "Fort Zeelandia (Anping), Tainan",
+      a: ["dGFpd2Fu", "Zm9ybW9zYQ==", "ZGFpbG9hbg=="],
+      n: {"amFwYW4=": "Japan was never Qing. Look further south-west.", "cGhpbGlwcGluZXM=": "Too far south.", "bWFjYW8=": "Macao was Portuguese. Find the large island.", "aGFpbmFu": "Close, but look for the island across from the south-east coast."} },
+    { year: 1689, letter: "U", empire: "both",
+      text: "Russia and Qing China signed their first treaty here, fixing part of their border. It was written in Latin, Russian and Manchu.",
+      hint: "Source 3 map, east of Irkutsk. Starts with N.",
+      name: "Nerchinsk",
+      fact: "Why Latin? The Qing’s interpreters were two European Jesuit priests, and the Russians brought a Latin interpreter too. Source 9 mentions Europeans like them living in Beijing in the service of the Qing.",
+      coords: "51.97° N · 116.58° E", earth: "Nerchinsk", maps: "51.9750,116.5850",
+      a: ["bmVyY2hpbnNr", "bmVydGNoaW5zaw=="],
+      n: {"aXJrdXRzaw==": "Close. Look further east, near Mongolia and Manchuria.", "eWFrdXRzaw==": "Too far north. Look near the Qing border.", "YmVpamluZw==": "The treaty was signed on the Russian side of the border."} },
+    { year: 1691, letter: "E", empire: "qing",
+      text: "The princes of this huge grassland region north of the Gobi Desert accepted the Kangxi Emperor as their ruler. Today most of it is an independent country.",
+      hint: "Source 1 map. Starts with M.",
+      name: "Mongolia",
+      fact: "The Qing ruled the Khalkha Mongols until 1911. Look at Source 6 in your handout: why would a Qing emperor dress as a Mongol?",
+      coords: "47.92° N · 106.92° E", earth: "Ulaanbaatar", maps: "47.9185,106.9176",
+      place: "Ulaanbaatar, capital of Mongolia today",
+      a: ["bW9uZ29saWE=", "b3V0ZXJtb25nb2xpYQ==", "a2hhbGtoYQ==", "a2hhbGtoYW1vbmdvbGlh", "bW9uZ2Nv"],
+      n: {"Z29iaQ==": "The Gobi is the desert. Name the region north of it.", "Z29iaWRlc2VydA==": "The Gobi is the desert. Name the region north of it.", "dGliZXQ=": "Tibet is south-west. Look north of the Gobi Desert.", "aW5uZXJtb25nb2xpYQ==": "Close. The region that is now an independent country is north of the Gobi."} },
+    { year: 1703, letter: "S", empire: "russia",
+      text: "Peter the Great built a new city on the Baltic Sea, facing Western Europe. It became Russia’s capital.",
+      hint: "Source 3 map, on the Baltic Sea. Starts with S.",
+      name: "St Petersburg",
+      fact: "Peter brought in Western ships, experts and fashions. Source 10 was written by one of those experts, John Perry from England. Compare this with clue 8.",
+      coords: "59.95° N · 30.32° E", earth: "Peter and Paul Fortress", maps: "59.9500,30.3167",
+      a: ["c3RwZXRlcnNidXJn", "c2FpbnRwZXRlcnNidXJn", "cGV0ZXJzYnVyZw==", "c2Fua3RwZXRlcmJ1cmc=", "cGV0ZXJidXJn", "eGFuaHBldGVjYnVh", "bGVuaW5ncmFk"],
+      n: {"bW9zY293": "Moscow was the old capital. Peter wanted a new one on the sea.", "bm92Z29yb2Q=": "Close. Look for the city right on the Baltic coast.", "ZmlubGFuZA==": "Close. Look for the Russian city at the end of the Baltic."} },
+    { year: 1757, letter: "T", empire: "qing",
+      text: "From this year, European merchants could trade with China at only one southern port.",
+      hint: "Source 1 map, next to Macao. Starts with G.",
+      name: "Guangzhou",
+      fact: "Westerners called it Canton. Clue 7 and clue 8: same policy or different? Source 9, Qianlong’s letter to King George III, gives the Qing view.",
+      coords: "23.13° N · 113.26° E", earth: "Guangzhou", maps: "23.1291,113.2644",
+      a: ["Z3Vhbmd6aG91", "Y2FudG9u", "cXVhbmdjaGF1", "a3dhbmdjaG93"],
+      n: {"bWFjYW8=": "Close. Macao was Portuguese. Look at the Chinese city next to it.", "bWFjYXU=": "Close. Macao was Portuguese. Look at the Chinese city next to it.", "aG9uZ2tvbmc=": "Hong Kong is not on this map. Look near Macao.", "Z3Vhbmdkb25n": "That is the province. Name the port city.", "c2hhbmdoYWk=": "Not on this map. Look in the far south.", "bmFuamluZw==": "Too far north.", "aGFuZ3pob3U=": "Too far north."} }
+  ];
+  var EMPIRE_LABEL = { qing: "Qing China", russia: "Russia", both: "Qing and Russia" };
+  var KEY = "kc45-empire-hunt-v1";
+
+  function blank() { return { tries: {}, hinted: {}, revealed: {}, solved: {}, pos: null }; }
+  var state = blank();
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved) { var parsed = JSON.parse(saved); if (parsed && parsed.solved) state = parsed; }
+  } catch (e) { /* storage unavailable: start fresh */ }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function norm(s) {
+    return String(s).toLowerCase().replace(/đ/g, "d")
+      .normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/[^a-z]/g, "");
+  }
+  function enc(s) { try { return btoa(s); } catch (e) { return ""; } }
+
+  function points(i) {
+    if (state.revealed[i]) return 0;
+    if (state.hinted[i]) return 1;
+    if (state.tries[i]) return 2;
+    return 3;
+  }
+
+  /* Build tiles */
+  var tilesEl = document.getElementById("tiles");
+  CLUES.forEach(function (c, i) {
+    var t = document.createElement("div");
+    t.className = "tile"; t.id = "tile-" + i;
+    t.innerHTML = '<b aria-hidden="true">' + c.letter + '</b><small>' + c.year + '</small>';
+    tilesEl.appendChild(t);
+  });
+  var scoreEl = document.createElement("div");
+  scoreEl.className = "score";
+  scoreEl.innerHTML = '<div class="big" id="score">0 / 24</div><div class="small"><span id="found">0</span> of 8 found · 3 points first try, 2 after a mistake, 1 with a hint</div>';
+  tilesEl.appendChild(scoreEl);
+
+  /* Build clue cards */
+  var cluesEl = document.getElementById("clues");
+  CLUES.forEach(function (c, i) {
+    var card = document.createElement("article");
+    card.className = "clue"; card.id = "clue-" + i;
+    var placeLine = c.place ? c.place + " · " : "";
+    card.innerHTML =
+      '<div class="clue-head"><span class="year">' + c.year + '</span><span class="num">Clue ' + (i + 1) + ' of 8</span><span class="chip" hidden></span></div>' +
+      '<p class="clue-text">' + c.text + '</p>' +
+      '<form class="answer" novalidate>' +
+        '<label for="ans-' + i + '">Which place?</label>' +
+        '<input id="ans-' + i + '" type="text" autocomplete="off" spellcheck="false" placeholder="Type the place name">' +
+        '<button class="btn" type="submit">Check</button>' +
+      '</form>' +
+      '<div class="tools"><button class="btn ghost" type="button" data-hint="' + i + '">Hint</button><button class="btn ghost" type="button" data-reveal="' + i + '" hidden>Show answer</button></div>' +
+      '<p class="feedback" aria-live="polite"></p>' +
+      '<div class="solved" hidden>' +
+        '<p class="fact">' + c.fact + '</p>' +
+        '<p class="where"><span>' + placeLine + '<span class="coords">' + c.coords + '</span></span></p>' +
+        '<p class="then-now">Then and now: open it in <a target="_blank" rel="noopener" href="https://earth.google.com/web/search/' + encodeURIComponent(c.earth) + '">Google Earth</a> or <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c.maps) + '">Google Maps</a>. What can you see there today?</p>' +
+      '</div>';
+    cluesEl.appendChild(card);
+
+    card.querySelector("form").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      check(i);
+    });
+  });
+
+  function setFeedback(i, cls, msg) {
+    var fb = document.querySelector("#clue-" + i + " .feedback");
+    fb.className = "feedback" + (cls ? " " + cls : "");
+    fb.textContent = msg;
+  }
+
+  function check(i) {
+    if (state.solved[i] !== undefined) return;
+    var c = CLUES[i];
+    var input = document.getElementById("ans-" + i);
+    var v = norm(input.value);
+    if (!v) { setFeedback(i, "bad", "Type a place name first."); return; }
+    var code = enc(v);
+    if (c.a.indexOf(code) !== -1) {
+      state.solved[i] = points(i);
+      save();
+      render();
+      setFeedback(i, "good", "Correct: " + c.name + ". +" + state.solved[i] + " points. Add it to your table.");
+      return;
+    }
+    state.tries[i] = (state.tries[i] || 0) + 1;
+    save();
+    var near = c.n[code];
+    setFeedback(i, "bad", near ? near : "Not this one. Check the map again" + (state.hinted[i] ? "." : ", or use the hint."));
+    render();
+  }
+
+  function render() {
+    var total = 0, found = 0;
+    CLUES.forEach(function (c, i) {
+      var card = document.getElementById("clue-" + i);
+      var tile = document.getElementById("tile-" + i);
+      var done = state.solved[i] !== undefined;
+      var input = document.getElementById("ans-" + i);
+      var submit = card.querySelector('button[type="submit"]');
+      var hintBtn = card.querySelector("[data-hint]");
+      var revealBtn = card.querySelector("[data-reveal]");
+      var chip = card.querySelector(".chip");
+      card.classList.remove("qing", "russia", "both");
+      tile.classList.remove("qing", "russia", "both");
+      if (done) {
+        total += state.solved[i]; found++;
+        card.classList.add(c.empire); tile.classList.add(c.empire);
+        tile.setAttribute("aria-label", c.letter);
+        chip.hidden = false; chip.className = "chip " + c.empire; chip.textContent = EMPIRE_LABEL[c.empire];
+        input.value = c.name; input.readOnly = true;
+        submit.disabled = true; hintBtn.hidden = true; revealBtn.hidden = true;
+        card.querySelector(".solved").hidden = false;
+      } else {
+        tile.removeAttribute("aria-label");
+        chip.hidden = true;
+        input.readOnly = false; submit.disabled = false;
+        hintBtn.hidden = false; hintBtn.disabled = !!state.hinted[i];
+        revealBtn.hidden = !((state.tries[i] || 0) >= 2);
+        card.querySelector(".solved").hidden = true;
+      }
+    });
+    document.getElementById("score").textContent = total + " / 24";
+    document.getElementById("found").textContent = found;
+    document.getElementById("done").hidden = found < CLUES.length;
+  }
+
+  cluesEl.addEventListener("click", function (ev) {
+    var h = ev.target.closest("[data-hint]");
+    var r = ev.target.closest("[data-reveal]");
+    if (h) {
+      var i = +h.getAttribute("data-hint");
+      state.hinted[i] = true; save(); render();
+      setFeedback(i, "hint", "Hint: " + CLUES[i].hint);
+    } else if (r) {
+      var j = +r.getAttribute("data-reveal");
+      state.revealed[j] = true; state.solved[j] = 0; save(); render();
+      setFeedback(j, "hint", "The answer is " + CLUES[j].name + ". No points, but add it to your table.");
+    }
+  });
+
+  /* Reset with an in-page confirmation */
+  var resetBtn = document.getElementById("reset"), resetTimer = null;
+  resetBtn.addEventListener("click", function () {
+    if (!resetBtn.dataset.armed) {
+      resetBtn.dataset.armed = "1";
+      resetBtn.textContent = "Click again to clear your answers";
+      resetTimer = setTimeout(function () { delete resetBtn.dataset.armed; resetBtn.textContent = "Start the hunt again"; }, 4000);
+      return;
+    }
+    clearTimeout(resetTimer);
+    delete resetBtn.dataset.armed;
+    resetBtn.textContent = "Start the hunt again";
+    var pos = state.pos;
+    state = blank(); state.pos = pos; save();
+    CLUES.forEach(function (c, i) { document.getElementById("ans-" + i).value = ""; setFeedback(i, "", ""); });
+    render();
+  });
+
+  /* Position buttons */
+  var posBtns = document.querySelectorAll(".pos");
+  function renderPos() {
+    posBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-pos") === state.pos)); });
+  }
+  posBtns.forEach(function (b) {
+    b.addEventListener("click", function () { state.pos = b.getAttribute("data-pos"); save(); renderPos(); });
+  });
+
+  /* Tabs routed on the hash: #hunt, #claim, #homework */
+  var TABS = ["hunt", "claim", "homework"];
+  function show(name) {
+    if (TABS.indexOf(name) === -1) name = "hunt";
+    TABS.forEach(function (t) {
+      document.getElementById("panel-" + t).hidden = t !== name;
+      document.getElementById("tab-" + t).setAttribute("aria-selected", String(t === name));
+      document.getElementById("tab-" + t).tabIndex = t === name ? 0 : -1;
+    });
+  }
+  function go(name) {
+    if (location.hash.slice(1) === name) { show(name); }
+    else { location.hash = name; }
+    window.scrollTo({ top: 0 });
+  }
+  document.querySelectorAll("[data-tab]").forEach(function (b) {
+    b.addEventListener("click", function () { go(b.getAttribute("data-tab")); });
+  });
+  document.querySelectorAll("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { go(b.getAttribute("data-go")); });
+  });
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
+
+  show(location.hash.slice(1));
+  render();
+  renderPos();
+})();
+</script>
