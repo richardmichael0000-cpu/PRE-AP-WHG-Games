@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empire Bamboozle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=IM+Fell+English+SC&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a classroom team game, projected, read from the back row
+   IDEA a tray of Spanish silver pieces of eight on a verdigris chart table; each coin hides a prize
+   PICTURE the board of numbered silver coins fills the screen; spent coins show who won them
+   COLOUR verdigris ground, silver coins, white card, vermilion for the team whose turn it is
+   TYPE IM Fell English SC (17th-century print) for the title, Cinzel numerals, Source Sans 3 for reading
+   LAYOUT header strip, coin board filling the middle, score bar along the bottom; question card over the top */
+:root{color-scheme:dark;--bg:#0d3a38;--bg2:#0a2f2d;--ink:#f3f6f5;--mute:#a9c4c0;--card:#ffffff;--cink:#14201f;--red:#e5482f;--red2:#ffd9d2;--ok:#1f8a5b;--line:rgba(255,255,255,.16)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 90% at 50% 0%,#145150 0%,var(--bg) 45%,var(--bg2) 100%);color:var(--ink);font:17px/1.45 "Source Sans 3",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid transparent;min-height:44px;padding:6px 16px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;padding:10px max(2vw,16px);border-bottom:1px solid var(--line)}
+h1{font:400 clamp(26px,2.6vw,40px)/1 "IM Fell English SC",Georgia,serif;margin:0;letter-spacing:.01em}
+.lq{flex:1 1 380px;color:var(--mute);font-size:clamp(15px,1.25vw,20px);line-height:1.25}
+.lq b{color:var(--ink);font-weight:600}
+.hb{background:rgba(255,255,255,.08);color:var(--ink);border-color:var(--line)}
+.hb:hover{background:rgba(255,255,255,.16)}
+.board{display:grid;gap:clamp(4px,1vw,14px);padding:clamp(8px,1.4vw,22px) max(2vw,16px);grid-auto-rows:minmax(0,1fr)}
+.cell{container-type:size;display:grid;place-items:center}
+.coin{width:min(94cqw,94cqh);height:min(94cqw,94cqh);border-radius:50%;padding:0;border:0;container-type:size;position:relative;display:grid;place-items:center;text-align:center;
+ background:radial-gradient(circle at 34% 28%,#ffffff 0%,#e3e8ea 22%,#b8c1c5 58%,#8b959a 100%);
+ box-shadow:inset 0 0 0 4cqmin #9aa4a8,inset 0 0 0 6cqmin #dfe5e7,inset 0 -5cqmin 9cqmin rgba(0,0,0,.22),0 1.2vmin 0 #062322,0 1.6vmin 2.4vmin rgba(0,0,0,.35);
+ transition:transform .15s ease}
+.coin:hover{transform:translateY(-3px) rotate(-3deg)}
+.coin .num{font:700 44cqh/1 Cinzel,Georgia,serif;color:#1b2426;text-shadow:0 1px 0 #fff}
+.coin::after{content:"";position:absolute;inset:11cqmin;border-radius:50%;border:1.2cqmin dashed rgba(40,50,54,.35)}
+.coin.done{background:radial-gradient(circle at 40% 30%,#3b5856,#203d3b);box-shadow:inset 0 0 0 3cqmin rgba(255,255,255,.12);cursor:default}
+.coin.done:hover{transform:none}
+.coin.done::after{display:none}
+.coin.done .num{font:700 15cqh/1.1 "Source Sans 3",sans-serif;color:#cfe0dd;text-shadow:none;display:block;padding:0 12cqw}
+.coin.done .num small{display:block;font-size:.8em;font-weight:600;color:#9fbcb8}
+.scores{display:flex;flex-wrap:wrap;gap:8px;padding:10px max(2vw,16px) 12px;border-top:1px solid var(--line);background:rgba(0,0,0,.18)}
+.team{flex:1 1 150px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 8px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.05)}
+.team.cur{border-color:var(--red);background:rgba(229,72,47,.18)}
+.tn{background:none;color:var(--ink);text-align:left;padding:0;min-height:30px;font-weight:600;font-size:clamp(15px,1.3vw,20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team.cur .tn::after{content:" \2022  turn";color:#ffb3a5;font-weight:400}
+.sc{font:700 clamp(26px,2.6vw,42px)/1 Cinzel,Georgia,serif;grid-row:span 2;text-align:right;font-variant-numeric:tabular-nums}
+.adj{display:flex;gap:4px}
+.adj button{min-height:30px;padding:0 10px;background:rgba(255,255,255,.08);color:var(--mute);border-color:var(--line);font-size:15px}
+.ov{position:fixed;inset:0;background:rgba(3,20,19,.78);display:none;align-items:center;justify-content:center;padding:max(2vw,12px);overflow:auto;z-index:5}
+.ov.on{display:flex}
+.card{color-scheme:light;background:var(--card);color:var(--cink);border-radius:20px;width:min(1180px,100%);padding:clamp(18px,2.6vw,44px);box-shadow:0 30px 80px rgba(0,0,0,.45);margin:auto}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:clamp(10px,1.4vw,20px)}
+.tag{font-weight:700;font-size:clamp(15px,1.3vw,20px);color:#4b5d5b}
+.who{margin-left:auto;background:var(--red);color:#fff;border-radius:999px;padding:4px 16px;font-weight:700;font-size:clamp(16px,1.4vw,22px);white-space:nowrap}
+.q{font-weight:600;font-size:clamp(26px,3.1vw,54px);line-height:1.15;margin:0;text-wrap:balance}
+.rule{margin:clamp(10px,1.2vw,18px) 0 0;font-size:clamp(18px,1.6vw,28px);color:#7a2a1c;font-weight:600}
+.bar{height:10px;border-radius:5px;background:#e3eceb;margin-top:clamp(14px,1.6vw,24px);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:#2f7d79;transform-origin:left;transition:background .3s}
+.bar.out i{background:var(--red)}
+.ans{margin-top:clamp(14px,1.6vw,24px);padding:clamp(12px,1.4vw,22px) clamp(14px,1.6vw,26px);border-radius:14px;background:#eef5f4;border-left:8px solid #2f7d79}
+.ans p{margin:0;font-size:clamp(22px,2.3vw,40px);line-height:1.22;font-weight:600}
+.ans .src{margin-top:8px;font-size:clamp(16px,1.35vw,22px);font-weight:400;color:#44605d}
+.ans .note{margin-top:6px;font-size:clamp(15px,1.2vw,19px);color:#6a5a2a;font-weight:400}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(14px,1.6vw,24px);align-items:center}
+.big{font-size:clamp(18px,1.6vw,26px);font-weight:700;padding:8px 24px;min-height:56px}
+.b1{background:#14201f;color:#fff}
+.bok{background:var(--ok);color:#fff}
+.bno{background:#fff;color:#a3261a;border-color:#a3261a}
+.bq{background:#fff;color:#14201f;border-color:#c9d6d4}
+.hint{color:#6b7c7a;font-size:15px;margin-left:auto}
+.prize{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(14px,2vw,30px);margin-top:clamp(14px,1.6vw,24px)}
+.pc{width:clamp(110px,13vw,190px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;flex:none;
+ background:radial-gradient(circle at 34% 28%,#fff,#dfe5e7 25%,#a9b3b7 70%,#808a8f);box-shadow:inset 0 0 0 6px #9aa4a8,inset 0 0 0 10px #e7ecee,0 8px 18px rgba(0,0,0,.25);
+ font:700 clamp(34px,4.2vw,66px)/1 Cinzel,Georgia,serif;color:#1b2426;animation:flip .7s ease-out}
+.pc.pu{background:radial-gradient(circle at 34% 28%,#ff8a73,var(--red) 60%,#a92a17);color:#fff;font:700 clamp(18px,2vw,30px)/1.05 "Source Sans 3",sans-serif;padding:14%}
+@keyframes flip{from{transform:rotateY(90deg) scale(.7)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.pc{animation:none}.coin{transition:none}}
+.pt{flex:1 1 300px}
+.pt h3{margin:0 0 4px;font-size:clamp(24px,2.4vw,40px);line-height:1.1}
+.pt p{margin:0;font-size:clamp(18px,1.7vw,28px)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pick button{background:#f3f7f6;border-color:#c9d6d4;color:#14201f;font-weight:600;font-size:clamp(16px,1.4vw,22px)}
+.pick button:hover{border-color:#14201f}
+.setup h2,.endc h2{margin:0 0 6px;font:400 clamp(28px,2.6vw,42px)/1.1 "IM Fell English SC",Georgia,serif}
+.setup p{margin:0 0 12px;color:#44605d}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.row label{font-weight:600}
+select,input[type=text]{font:inherit;font-size:16px;min-height:44px;border:2px solid #c9d6d4;border-radius:10px;padding:6px 10px;color:#14201f;background:#fff}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0 14px}
+.qlist{max-height:44vh;overflow:auto;border:2px solid #dde7e6;border-radius:12px;padding:4px 12px}
+.qlist h4{margin:12px 0 4px;font-size:16px;color:#2f7d79}
+.qi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;padding:6px 0;border-top:1px solid #eef3f2;font-size:16px;line-height:1.3}
+.qi input{width:22px;height:22px;margin-top:1px}
+.qi small{display:block;color:#6b7c7a}
+.endc ol{font-size:clamp(22px,2.4vw,38px);margin:10px 0 0;padding-left:1.4em}
+.endc li{padding:4px 0}
+.endc li b{font-family:Cinzel,Georgia,serif;margin-left:12px}
+@media(max-width:600px){header{gap:6px 10px}.lq{flex-basis:100%;order:3}.hint{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header>
+  <h1>Empire Bamboozle</h1>
+  <div class="lq"><b>How did maritime and land-based empires build and keep power, c.1450 to c.1750?</b></div>
+  <button class="hb" id="bUndo" type="button">Undo</button>
+  <button class="hb" id="bSetup" type="button">Set up</button>
+  <button class="hb" id="bEnd" type="button">Finish</button>
+ </header>
+ <main class="board" id="board" aria-label="Coin board"></main>
+ <footer class="scores" id="scores" aria-label="Scores"></footer>
+</div>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
+<script>
+{
+const QS=[
+{id:1,kc:"4.1",k:"Evidence",on:1,q:"c.1450 a royal historian wrote that this prince sent ships down the African coast to spread Christianity, find allies against Muslim states and trade. Name the prince and his country.",a:"Prince Henry the Navigator, Portugal.",s:"(4.1 S6, Zurara, c.1450)",n:"A modern historian (4.1 S7) says Henry also traded with Muslim merchants when it paid."},
+{id:2,kc:"4.1",k:"Evidence",on:1,q:"Portuguese ships used a compass, a lateen sail and Arab navigation tables. Where did the compass come from? Which Power Log row?",a:"China (a Chinese record of c.1124 is one of the first to mention it). Row 1: military force and technology.",s:"(4.1 S9 and S10; CS 4.1.B)"},
+{id:3,kc:"4.1",k:"Sort",on:1,q:"One Iberian empire built small trading posts along coasts. The other conquered huge areas of land. Which was which?",a:"Portugal: coastal trading posts. Spain: conquest of large territories (the Aztec and Inca empires).",s:"(4.1 S11, Dandelet; 4.1 S12 map)"},
+{id:4,kc:"4.1",k:"Evidence",on:0,q:"Goa (1510) and Malacca (1511) were taken by force. Which empire took them? Was it building or keeping power?",a:"Portugal. Building power: new fortified trading posts.",s:"(CS 4.1.C; Lessons 17-18)"},
+{id:5,kc:"4.1",k:"Context",on:1,q:"Context, in one full sentence: why did Portugal and Spain want a sea route to Asia and Africa in the 1400s?",a:"European demand for Asian goods and African gold was growing, and going by sea cut out Muslim and Italian middlemen, so goods cost less.",s:"(CS 4.1.A)"},
+{id:6,kc:"4.2",k:"Evidence",on:1,q:"Silver at Potosí was mined by Amerindians forced to work under an old Inca labour system. Name the system and the Power Log row.",a:"The mit'a. Row 6: labour and extraction.",s:"(CS 4.2.B)"},
+{id:7,kc:"4.2",k:"Evidence",on:0,q:"Name two diseases that devastated Amerindian populations. Why did this help European conquest?",a:"Smallpox and measles (also yellow fever). Amerindians had no immunity, so populations collapsed and could not resist settlement.",s:"(CS 4.2.A)"},
+{id:8,kc:"4.2",k:"Evidence",on:1,q:"American mines and plantations ran short of Amerindian workers. Give one reason why, and say who Europeans forced to work instead.",a:"Disease killed many Amerindians, and few Europeans would come as indentured servants. Europeans turned to enslaved Africans.",s:"(CS 4.2.C)"},
+{id:9,kc:"4.3",k:"Evidence",on:1,q:"A charter of c.1600: a queen gives a company the right to make laws and punish people to protect its trade. Name the queen and the company.",a:"Elizabeth I; the English East India Company.",s:"(4.3 S6, East India Company charter)",n:"The full charter also gave it 15 years of sole English trade east of the Cape of Good Hope: a monopoly."},
+{id:10,kc:"4.3",k:"Evidence",on:1,q:"Colbert told Louis XIV to put extra taxes on Dutch and English goods. What is that kind of tax called, and what is the whole policy called?",a:"A protective tariff; mercantilism.",s:"(4.3 S7, Colbert, c.1670; CS 4.3.B)"},
+{id:11,kc:"4.3",k:"Evidence",on:1,q:"In 1600 a Spanish scholar said American gold and silver had harmed Spain. What harm did he describe?",a:"People relied on gold and silver and stopped working and producing, so Spain's economy stopped growing.",s:"(4.3 S5, Cellorigo, 1600)",n:"Also accept inflation (CS 4.3.A) as a second harm."},
+{id:12,kc:"4.3",k:"Evidence",on:0,q:"How did the small Dutch Republic beat bigger rivals at trade?",a:"Lower costs: Dutch merchants had fewer costs and restrictions and cheaper shipping, so they undercut competitors.",s:"(4.3 S4, Harreld)"},
+{id:13,kc:"4.3",k:"Sort",on:0,q:"Joint-stock companies: maritime, land-based or both? What is a joint-stock company?",a:"Maritime. Many investors buy shares and share the profit and the risk, e.g. the English East India Company (1600) or the Dutch East India Company (1602).",s:"(CS 4.3.B)"},
+{id:14,kc:"4.3",k:"Evidence",on:1,q:"Which country wanted American silver most? Name two goods Europeans bought there with it.",a:"China. Silk, porcelain, cotton textiles, spices (by the early 1700s most American silver ended up in Asia).",s:"(CS 4.3.C; 4.3 S8 map)"},
+{id:15,kc:"4.4",k:"Evidence",on:1,q:"A historian says Istanbul was a perfect place to make guns and build ships. Why? Which Power Log row?",a:"It sat between Europe and Asia, so craftsmen, ideas and techniques arrived from both. Row 1: military force and technology.",s:"(4.4 S3, Ágoston)"},
+{id:16,kc:"4.4",k:"Evidence",on:1,q:"1514, Chaldiran. Which two empires fought, who won, and what religious split lay behind the war?",a:"The Ottomans beat the Safavids. Sunni Ottomans against Shi'a Safavids.",s:"(CS 4.4.C; Handout 4.4)"},
+{id:17,kc:"4.4",k:"Evidence",on:0,q:"1526, Panipat. Who won with cannons and guns, and which empire did he found?",a:"Babur; the Mughal Empire.",s:"(Lesson 22; Handout 4.4)"},
+{id:18,kc:"4.4",k:"Evidence",on:1,q:"A Christian writer in 1544 complained that the Ottomans took Christian boys and trained them as soldiers. Which elite army corps did they join?",a:"The Janissaries. (Taking the boys was called the devshirme.)",s:"(4.4 S5, Georgiewitz, 1544; CS 4.4.B)",n:"Sourcing: he had been enslaved by the Ottomans for 13 years and wrote for Christian readers."},
+{id:19,kc:"4.4",k:"Evidence",on:1,q:"A painting of c.1603 shows this emperor hosting Muslims, Hindus, Christians and others in debate. Who is he, and how did this help him keep power?",a:"Akbar, the Mughal emperor. Tolerance kept his Hindu majority loyal; Hindus served as generals and officials.",s:"(4.4 S6; CS 4.4.B)"},
+{id:20,kc:"4.4",k:"Evidence",on:1,q:"Which empire made Shi'a Islam the state religion and turned against the Sufis? Which Power Log row?",a:"The Safavid Empire (Persia, modern Iran). Row 3: religion and legitimacy.",s:"(4.4 S8 and S9; CS 4.4.C)"},
+{id:21,kc:"4.4",k:"Evidence",on:1,q:"A 1687 painting shows Aurangzeb's cannons firing at Golconda. How did the fort really fall, and why might the artist leave that out?",a:"By treachery: it was betrayed from inside, not beaten by guns. The artist wanted to show Mughal military power and the emperor's glory.",s:"(4.4 S4, Siege of Golconda painting)"},
+{id:22,kc:"4.4",k:"Sort",on:1,q:"Gunpowder weapons were used to conquer land. Maritime, land-based or both? Give one example of each.",a:"Both. Maritime: Spanish guns and steel against the Aztecs (1519-21). Land-based: the Ottomans at Chaldiran (1514) or Babur at Panipat (1526).",s:"(CS 4.1.C; CS 4.4.A)"},
+{id:23,kc:"4.5",k:"Evidence",on:1,q:"What valuable product drew Russians across Siberia, and who bought it?",a:"Fur, sold to buyers in Europe. Siberian peoples had to pay fur tribute (yasak).",s:"(4.5 S8, Hosking)"},
+{id:24,kc:"4.5",k:"Evidence",on:1,q:"One Qing emperor was painted as a Tibetan Buddhist, in Mongol clothes, and reading in a Chinese library. Why paint him three ways?",a:"To look legitimate to the different peoples he ruled; the Manchu emperors were not ethnic Chinese. Row 3: religion and legitimacy.",s:"(4.5 S5-7; 4.5 S2, Rowe)"},
+{id:25,kc:"4.5",k:"Evidence",on:0,q:"Taiwan 1683, Mongolia 1691. Which empire? Was it building or keeping power?",a:"Qing China. Building power through military conquest.",s:"(4.5 S1 map; CS 4.5.A; Empire Hunt)"},
+{id:26,kc:"4.5",k:"Evidence",on:1,q:"1689, Nerchinsk: a treaty fixed a border in the Far East. Which two empires signed it? Which Power Log row?",a:"Russia and Qing China. Row 5: diplomacy and relations with other peoples.",s:"(Empire Hunt; Lesson 24)"},
+{id:27,kc:"4.5",k:"Evidence",on:1,q:"One ruler hired a British naval engineer to build his fleet. Another told the British king in 1793 that China needed nothing from Britain. Name both rulers.",a:"Peter the Great of Russia (he hired John Perry). Qianlong of Qing China (he wrote to George III).",s:"(4.5 S10, Perry, 1716; 4.5 S9, Qianlong, 1793)"},
+{id:28,kc:"4.5",k:"Evidence",on:0,q:"In 1703 Peter the Great founded a new capital on the Baltic Sea. Name it. Why there?",a:"St Petersburg: access to the sea, sea trade and the West.",s:"(CS 4.5.C)"},
+{id:29,kc:"4.5",k:"Context",on:1,q:"Context, in one full sentence: what happened to Mongol power before Russia and Qing China expanded, and why did it matter?",a:"Mongol power collapsed (the Yuan fell in 1368; Moscow threw off the Golden Horde in the late 1400s), so both states were free to expand into former Mongol lands.",s:"(CS 4.5.A and 4.5.B; 4.5-Intro)"},
+{id:30,kc:"4.4",k:"Make it specific",on:1,q:"Make it specific: “The Mughals were tolerant.”",a:"e.g. Akbar (ruled 1556-1605) gave Hindus top posts, such as the general Man Singh, and ended the jizya tax on non-Muslims in 1564, so the Hindu majority stayed loyal.",s:"(4.4 S6; CS 4.4.B)",n:"Content Summary 4.4.B says the Mughals collected the jizya: Akbar abolished it in 1564 and Aurangzeb brought it back in 1679."},
+{id:31,kc:"4.1",k:"Make it specific",on:1,q:"Make it specific: “Portugal controlled trade.”",a:"e.g. Portugal seized Goa (1510) and Malacca (1511) as fortified trading posts and used armed ships to control Indian Ocean routes, so it profited from the spice trade.",s:"(CS 4.1.C)"},
+{id:32,kc:"4.5",k:"Make it specific",on:0,q:"Make it specific: “Peter the Great modernised Russia.”",a:"e.g. Peter (ruled 1689-1725) built a navy with British experts such as John Perry and founded St Petersburg in 1703, giving Russia a port and Western technology.",s:"(4.5 S10; CS 4.5.C)"},
+{id:33,kc:"4.4",k:"Make it specific",on:0,q:"Make it specific: “The Ottomans had good weapons.”",a:"e.g. At Chaldiran (1514) Ottoman cannon and Janissary muskets beat the Safavid cavalry, so the Ottomans took eastern Anatolia from the Safavids.",s:"(CS 4.4.A and 4.4.C)"}
+];
+const RULES={"Context":"One full sentence, and say why it mattered for empires.","Make it specific":"Who + what + when + why it mattered for power. All four for the points.","Sort":"Both parts right for the points."};
+const PU={
+ silver:{t:"Silver fleet",d:"The treasure fleet from the Americas arrives: +50."},
+ bankrupt:{t:"Spanish bankruptcy",d:"Too many wars, not enough silver: lose half your points."},
+ tribute:{t:"Tribute",d:"Every other table sends you 10 points."},
+ tariff:{t:"Tariff",d:"Tax a rival: take 20 points from a table you choose.",tg:1},
+ swap:{t:"Swap",d:"Change sides: swap scores with a table you choose.",tg:1},
+ gunpowder:{t:"Gunpowder",d:"Double your points (at least +10)."}
+};
+const KEY="empireBamboozle.v1";
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const qById=id=>QS.find(x=>x.id===id);
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let S=null,C=null,timer=null;
+const hist=[];
+
+function newGame(cfg){
+ const ids=cfg.sel.slice();
+ if(cfg.shuffle)shuf(ids);
+ const n=ids.length;
+ const pus=cfg.pu?shuf(Object.keys(PU)).concat(shuf(Object.keys(PU))).slice(0,Math.round(n*0.2)):[];
+ const prizes=ids.map((_,i)=>i<pus.length?{t:"pu",k:pus[i]}:{t:"pts",v:10*(1+Math.floor(Math.random()*5))});
+ shuf(prizes);
+ S={teams:cfg.names.map(x=>({n:x,s:0})),turn:0,cfg:cfg,tiles:ids.map((id,i)=>({q:id,p:prizes[i],done:false,w:null,lab:""}))};
+ hist.length=0;save();
+}
+function defaults(){return {names:[1,2,3,4,5,6].map(i=>"Table "+i),sel:QS.filter(x=>x.on).map(x=>x.id),shuffle:true,pu:true}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&d.tiles&&d.teams)return d}catch(e){}return null}
+function snap(){hist.push(JSON.stringify({teams:S.teams,turn:S.turn,tiles:S.tiles}));if(hist.length>60)hist.shift()}
+
+function renderBoard(){
+ const n=S.tiles.length,cols=n<=12?4:n<=24?6:n<=35?7:8,rows=Math.ceil(n/cols);
+ const b=$("#board");b.style.gridTemplateColumns="repeat("+cols+",minmax(0,1fr))";b.style.gridTemplateRows="repeat("+rows+",minmax(0,1fr))";
+ b.innerHTML=S.tiles.map((t,i)=>{
+  if(!t.done)return '<div class="cell"><button class="coin" type="button" data-i="'+i+'" aria-label="Coin '+(i+1)+'"><span class="num">'+(i+1)+'</span></button></div>';
+  const who=t.w===null?"No one":esc(S.teams[t.w]?S.teams[t.w].n:"");
+  return '<div class="cell"><div class="coin done" aria-label="Coin '+(i+1)+' used"><span class="num">'+who+'<small>'+esc(t.lab)+'</small></span></div></div>';
+ }).join("");
+}
+function renderScores(){
+ $("#scores").innerHTML=S.teams.map((t,i)=>'<div class="team'+(i===S.turn?" cur":"")+'"><button class="tn" type="button" data-turn="'+i+'" title="Make it this table\'s turn">'+esc(t.n)+'</button><span class="sc">'+t.s+'</span><span class="adj"><button type="button" data-adj="'+i+'" data-v="-10" aria-label="Minus 10">−10</button><button type="button" data-adj="'+i+'" data-v="10" aria-label="Plus 10">+10</button></span></div>').join("");
+}
+function render(){renderBoard();renderScores();save()}
+
+function openOv(html){$("#card").innerHTML=html;$("#ov").classList.add("on")}
+function closeOv(){$("#ov").classList.remove("on");$("#card").innerHTML="";C=null;stopTimer()}
+function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+
+function openTile(i){
+ const t=S.tiles[i];if(!t||t.done)return;
+ C={i:i,ph:"q",actor:S.turn};drawCard();
+ const start=Date.now(),dur=30000;stopTimer();
+ timer=setInterval(()=>{const el=$("#tbar");if(!el){stopTimer();return}const f=Math.max(0,1-(Date.now()-start)/dur);el.firstChild.style.transform="scaleX("+f+")";if(f===0){el.classList.add("out");stopTimer()}},200);
+}
+function drawCard(){
+ const t=S.tiles[C.i],q=qById(t.q),team=S.teams[C.actor];
+ let h='<div class="top"><span class="tag">Coin '+(C.i+1)+' · KC '+q.kc+' · '+esc(q.k)+'</span><span class="who">'+esc(team.n)+' answers</span></div>';
+ h+='<p class="q">'+esc(q.q)+'</p>';
+ if(RULES[q.k])h+='<p class="rule">'+esc(RULES[q.k])+'</p>';
+ if(C.ph==="q"){
+  h+='<div class="bar" id="tbar"><i></i></div><div class="acts"><button class="big b1" type="button" data-act="show">Show answer</button><span class="hint">Every table writes on its whiteboard. Keys: A answer, C correct, W wrong</span></div>';
+ }else{
+  h+='<div class="ans"><p>'+esc(q.a)+'</p><div class="src">'+esc(q.s)+'</div>'+(q.n?'<div class="note">Teacher note: '+esc(q.n)+'</div>':'')+'</div>';
+  if(C.ph==="a")h+='<div class="acts"><button class="big bok" type="button" data-act="ok">Correct</button><button class="big bno" type="button" data-act="no">Wrong</button></div>';
+  if(C.ph==="steal")h+='<div class="acts"><b style="font-size:clamp(18px,1.6vw,26px)">Steal: which table has it right on its whiteboard?</b></div><div class="pick">'+S.teams.map((x,j)=>j===C.actor?"":'<button type="button" data-steal="'+j+'">'+esc(x.n)+'</button>').join("")+'<button type="button" data-steal="-1">No one</button></div>';
+  if(C.ph==="prize"||C.ph==="target")h+=prizeHtml();
+ }
+ $("#card").innerHTML=h;$("#ov").classList.add("on");
+ if(C.ph==="q"||C.ph==="prize"){const f=$('#card [data-act="show"],#card [data-act="close"]');if(f)f.focus()}
+}
+function prizeHtml(){
+ const t=S.tiles[C.i],p=t.p;
+ if(C.win===null)return '<div class="prize"><div class="pc">'+(p.t==="pts"?"+"+p.v:'')+'</div><div class="pt"><h3>No points this time</h3><p>'+(p.t==="pts"?"The coin was worth "+p.v+".":"The coin hid: "+esc(PU[p.k].t)+".")+'</p></div></div><div class="acts"><button class="big b1" type="button" data-act="close">Back to the board</button></div>';
+ const name=esc(S.teams[C.win].n);
+ if(p.t==="pts")return '<div class="prize"><div class="pc">+'+p.v+'</div><div class="pt"><h3>'+name+' wins '+p.v+'</h3><p>'+(C.stole?"Stolen!":"")+'</p></div></div><div class="acts"><button class="big b1" type="button" data-act="close">Back to the board</button></div>';
+ const u=PU[p.k];
+ let h='<div class="prize"><div class="pc pu">'+esc(u.t)+'</div><div class="pt"><h3>'+name+': '+esc(u.t)+'</h3><p>'+esc(u.d)+'</p>';
+ if(C.ph==="target")h+='<div class="pick">'+S.teams.map((x,j)=>j===C.win?"":'<button type="button" data-tg="'+j+'">'+esc(x.n)+' ('+x.s+')</button>').join("")+'</div></div></div>';
+ else h+='<p style="margin-top:8px;color:#44605d">'+esc(C.msg||"")+'</p></div></div><div class="acts"><button class="big b1" type="button" data-act="close">Back to the board</button></div>';
+ return h;
+}
+function award(win,stole){
+ const t=S.tiles[C.i];t.done=true;t.w=win;C.win=win;C.stole=stole;
+ if(win===null){t.lab="";C.ph="prize";render();drawCard();return}
+ const p=t.p,me=S.teams[win];
+ if(p.t==="pts"){me.s+=p.v;t.lab="+"+p.v;C.ph="prize"}
+ else{
+  t.lab=PU[p.k].t;
+  if(PU[p.k].tg){C.ph="target"}
+  else{
+   if(p.k==="silver"){me.s+=50;C.msg=me.n+" now has "+me.s+"."}
+   if(p.k==="bankrupt"){const l=Math.ceil(me.s/2);me.s-=l;C.msg=me.n+" loses "+l+"."}
+   if(p.k==="gunpowder"){const g=Math.max(10,me.s);me.s+=g;C.msg=me.n+" gains "+g+"."}
+   if(p.k==="tribute"){let g=0;S.teams.forEach((x,j)=>{if(j!==win){const v=Math.min(10,Math.max(0,x.s));x.s-=v;g+=v}});me.s+=g;C.msg=me.n+" collects "+g+" in tribute."}
+   C.ph="prize";
+  }
+ }
+ render();drawCard();
+}
+function target(j){
+ const t=S.tiles[C.i],me=S.teams[C.win],o=S.teams[j];
+ if(t.p.k==="tariff"){const v=Math.min(20,Math.max(0,o.s));o.s-=v;me.s+=v;C.msg=me.n+" takes "+v+" from "+o.n+"."}
+ if(t.p.k==="swap"){const x=me.s;me.s=o.s;o.s=x;C.msg=me.n+" and "+o.n+" swap scores."}
+ C.ph="prize";render();drawCard();
+}
+function finishTile(){
+ if(!C)return;
+ if(C.ph==="prize"){S.turn=(C.actor+1)%S.teams.length;render()}
+ closeOv();
+}
+
+function openSetup(){
+ const cfg=(S&&S.cfg)||defaults();
+ const groups=["4.1","4.2","4.3","4.4","4.5"];
+ let h='<div class="setup"><h2>Set up a new game</h2><p>Starting a new game resets the scores and the board. Questions come from Key Concepts 4.1 to 4.5; untick any your class did not study.</p>';
+ h+='<div class="row"><label for="nTeams">Teams</label><select id="nTeams">'+[2,3,4,5,6,7,8].map(k=>'<option'+(k===cfg.names.length?" selected":"")+'>'+k+'</option>').join("")+'</select>';
+ h+='<label><input type="checkbox" id="optShuf"'+(cfg.shuffle?" checked":"")+'> Shuffle the coins</label><label><input type="checkbox" id="optPu"'+(cfg.pu?" checked":"")+'> Power-ups (about 1 coin in 5)</label></div>';
+ h+='<div class="names" id="names"></div>';
+ h+='<div class="row"><b id="qCount"></b><button class="bq" type="button" data-act="qdef">Default 24</button><button class="bq" type="button" data-act="qall">All</button><button class="bq" type="button" data-act="qnone">None</button></div><div class="qlist">';
+ groups.forEach(g=>{h+='<h4>KC '+g+'</h4>'+QS.filter(x=>x.kc===g).map(x=>'<label class="qi"><input type="checkbox" id="q-'+x.id+'" data-q="'+x.id+'"'+(cfg.sel.includes(x.id)?" checked":"")+'><span>'+esc(x.q)+'<small>'+esc(x.k)+' · '+esc(x.s)+'</small></span></label>').join("")});
+ h+='</div><div class="acts"><button class="big b1" type="button" data-act="start">Start new game</button><button class="big bq" type="button" data-act="cancel">Cancel</button></div></div>';
+ openOv(h);drawNames(cfg.names);countQ();
+}
+function drawNames(prev){
+ const k=+$("#nTeams").value,cur=[...document.querySelectorAll("#names input")].map(x=>x.value);
+ const src=cur.length?cur:prev;
+ $("#names").innerHTML=Array.from({length:k},(_,i)=>'<input type="text" id="tname'+i+'" aria-label="Team '+(i+1)+' name" value="'+esc(src[i]||("Table "+(i+1)))+'">').join("");
+}
+function countQ(){const n=document.querySelectorAll(".qlist input:checked").length;$("#qCount").textContent=n+" questions selected"}
+function startFromSetup(){
+ const sel=[...document.querySelectorAll(".qlist input:checked")].map(x=>+x.dataset.q);
+ if(sel.length<2){$("#qCount").textContent="Select at least 2 questions";return}
+ const names=[...document.querySelectorAll("#names input")].map((x,i)=>x.value.trim()||("Table "+(i+1)));
+ newGame({names:names,sel:sel,shuffle:$("#optShuf").checked,pu:$("#optPu").checked});closeOv();render();
+}
+function openEnd(){
+ const r=S.teams.map((t,i)=>({n:t.n,s:t.s})).sort((a,b)=>b.s-a.s);
+ const left=S.tiles.filter(t=>!t.done).length;
+ openOv('<div class="endc"><h2>Final scores</h2><p style="color:#44605d;margin:0">'+(left?left+" coins left unopened.":"Every coin opened.")+'</p><ol>'+r.map(x=>'<li>'+esc(x.n)+'<b>'+x.s+'</b></li>').join("")+'</ol><div class="acts"><button class="big b1" type="button" data-act="cancel">Back to the board</button><button class="big bq" type="button" data-act="setup">New game</button></div></div>');
+}
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.i!==undefined){openTile(+b.dataset.i);return}
+ if(b.dataset.turn!==undefined){S.turn=+b.dataset.turn;render();return}
+ if(b.dataset.adj!==undefined){snap();S.teams[+b.dataset.adj].s+=(+b.dataset.v);render();return}
+ if(b.dataset.steal!==undefined){const j=+b.dataset.steal;award(j<0?null:j,j>=0);return}
+ if(b.dataset.tg!==undefined){target(+b.dataset.tg);return}
+ const a=b.dataset.act;
+ if(a==="show"&&C){stopTimer();C.ph="a";drawCard()}
+ else if(a==="ok"&&C){snap();award(C.actor,false)}
+ else if(a==="no"&&C){snap();C.ph="steal";drawCard()}
+ else if(a==="close")finishTile();
+ else if(a==="cancel")closeOv();
+ else if(a==="setup")openSetup();
+ else if(a==="start")startFromSetup();
+ else if(a==="qdef"||a==="qall"||a==="qnone"){document.querySelectorAll(".qlist input").forEach(x=>{const q=qById(+x.dataset.q);x.checked=a==="qall"||(a==="qdef"&&!!q.on)});countQ()}
+});
+document.addEventListener("change",e=>{if(e.target.id==="nTeams")drawNames([]);if(e.target.closest&&e.target.closest(".qlist"))countQ()});
+$("#bSetup").addEventListener("click",openSetup);
+$("#bEnd").addEventListener("click",openEnd);
+$("#bUndo").addEventListener("click",()=>{const h=hist.pop();if(!h)return;const d=JSON.parse(h);S.teams=d.teams;S.turn=d.turn;S.tiles=d.tiles;closeOv();render()});
+document.addEventListener("keydown",e=>{
+ if(!C||e.target.tagName==="INPUT")return;
+ const k=e.key.toLowerCase();
+ if(k==="a"&&C.ph==="q"){stopTimer();C.ph="a";drawCard()}
+ else if(k==="c"&&C.ph==="a"){snap();award(C.actor,false)}
+ else if(k==="w"&&C.ph==="a"){snap();C.ph="steal";drawCard()}
+ else if((k==="escape"||k==="enter")&&C.ph==="prize"){e.preventDefault();finishTile()}
+ else if(k==="escape"&&C.ph==="q"){closeOv()}
+});
+
+function start(d){
+ S=(d&&d.tiles&&d.teams)?d:load();
+ if(!S)newGame(defaults());
+ render();
+}
+if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(()=>S);
+if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(start);else start(window.claude&&window.claude.hot&&window.claude.hot.data);
+}
+</script>
+</body>
+</html>
