@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine out of Nine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Zilla+Slab:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a classroom team game, projected, read from the back row
+   IDEA the examiner's desk: a spread of exercise-paper answer sheets; each sheet hides points; the goal is the red "9/9" at the top
+   PICTURE a board of ruled paper sheets with a red margin line fills the screen; marked sheets carry the winning table and a red tick
+   COLOUR ink-navy desk, cream ruled paper, examiner's red pen for marks and for the table whose turn it is
+   TYPE Caveat (red-pen handwriting) for the mark, Zilla Slab for numbers and headings, Source Sans 3 for reading
+   LAYOUT header strip, sheet board filling the middle, score bar along the bottom; question card over the top */
+:root{color-scheme:dark;--bg:#13233f;--bg2:#0b1628;--ink:#f4f6fa;--mute:#aebbd0;--paper:#fbf6e6;--rule:#c9d8ee;--pen:#d7372b;--navy:#17365d;--ok:#1f7a4d;--line:rgba(255,255,255,.16)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 90% at 50% 0%,#1d3459 0%,var(--bg) 45%,var(--bg2) 100%);color:var(--ink);font:17px/1.45 "Source Sans 3",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid transparent;min-height:44px;padding:6px 16px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;padding:10px max(2vw,16px);border-bottom:1px solid var(--line)}
+h1{font:700 clamp(24px,2.4vw,38px)/1 "Zilla Slab",Georgia,serif;margin:0;display:flex;align-items:center;gap:12px}
+h1 .mk{font:700 clamp(30px,3vw,48px)/1 Caveat,cursive;color:#ff6b5e;border:3px solid #ff6b5e;border-radius:50%;padding:2px 10px 4px;transform:rotate(-8deg)}
+.lq{flex:1 1 380px;color:var(--mute);font-size:clamp(15px,1.25vw,20px);line-height:1.25}
+.lq b{color:var(--ink);font-weight:600}
+.hb{background:rgba(255,255,255,.08);color:var(--ink);border-color:var(--line)}
+.hb:hover{background:rgba(255,255,255,.16)}
+.board{display:grid;gap:clamp(6px,1vw,14px);padding:clamp(8px,1.4vw,22px) max(2vw,16px);grid-auto-rows:minmax(0,1fr)}
+.cell{container-type:size;display:grid;place-items:center}
+.sheet{width:100%;height:100%;max-width:150cqh;padding:0;border:0;border-radius:6px;position:relative;display:grid;place-items:center;text-align:center;container-type:size;
+ background:linear-gradient(90deg,transparent 0 12%,rgba(215,55,43,.55) 12% calc(12% + 2px),transparent calc(12% + 2px)),
+  repeating-linear-gradient(180deg,var(--paper) 0 17cqh,var(--rule) 17cqh calc(17cqh + 1.5px)),var(--paper);
+ box-shadow:0 1vmin 0 rgba(0,0,0,.28),0 1.4vmin 2.4vmin rgba(0,0,0,.35);transform:rotate(var(--r,0deg));transition:transform .15s ease}
+.sheet:hover{transform:translateY(-3px) rotate(calc(var(--r,0deg) * -1))}
+.sheet .num{font:700 52cqh/1 "Zilla Slab",Georgia,serif;color:var(--navy)}
+.sheet.done{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 2px rgba(255,255,255,.14);cursor:default;transform:none}
+.sheet.done .num{font:600 17cqh/1.15 "Source Sans 3",sans-serif;color:#dfe6f2;display:block;padding:0 8cqw}
+.sheet.done .num small{display:block;font-size:.8em;font-weight:600;color:#aebbd0}
+.sheet.done .tick{position:absolute;right:6cqw;top:2cqh;font:700 42cqh/1 Caveat,cursive;color:#ff6b5e}
+.scores{display:flex;flex-wrap:wrap;gap:8px;padding:10px max(2vw,16px) 12px;border-top:1px solid var(--line);background:rgba(0,0,0,.2)}
+.team{flex:1 1 150px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 8px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.05)}
+.team.cur{border-color:#ff6b5e;background:rgba(215,55,43,.2)}
+.tn{background:none;color:var(--ink);text-align:left;padding:0;min-height:30px;font-weight:600;font-size:clamp(15px,1.3vw,20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team.cur .tn::after{content:" \2022  turn";color:#ffb3aa;font-weight:400}
+.sc{font:700 clamp(26px,2.6vw,42px)/1 "Zilla Slab",Georgia,serif;grid-row:span 2;text-align:right;font-variant-numeric:tabular-nums}
+.adj{display:flex;gap:4px}
+.adj button{min-height:30px;padding:0 10px;background:rgba(255,255,255,.08);color:var(--mute);border-color:var(--line);font-size:15px}
+.ov{position:fixed;inset:0;background:rgba(5,12,24,.8);display:none;align-items:center;justify-content:center;padding:max(2vw,12px);overflow:auto;z-index:5}
+.ov.on{display:flex}
+.card{color-scheme:light;background:#fff;color:#14203a;border-radius:20px;width:min(1180px,100%);padding:clamp(18px,2.6vw,44px);box-shadow:0 30px 80px rgba(0,0,0,.45);margin:auto}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:clamp(10px,1.4vw,20px)}
+.tag{font-weight:700;font-size:clamp(15px,1.3vw,20px);color:#4b5a72}
+.who{margin-left:auto;background:var(--pen);color:#fff;border-radius:999px;padding:4px 16px;font-weight:700;font-size:clamp(16px,1.4vw,22px);white-space:nowrap}
+.q{font-weight:600;font-size:clamp(26px,3.1vw,54px);line-height:1.15;margin:0;text-wrap:balance}
+.rule{margin:clamp(10px,1.2vw,18px) 0 0;font-size:clamp(18px,1.6vw,28px);color:#9b2a20;font-weight:600}
+.bar{height:10px;border-radius:5px;background:#e6ebf3;margin-top:clamp(14px,1.6vw,24px);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--navy);transform-origin:left;transition:background .3s}
+.bar.out i{background:var(--pen)}
+.ans{margin-top:clamp(14px,1.6vw,24px);padding:clamp(12px,1.4vw,22px) clamp(14px,1.6vw,26px);border-radius:14px;background:#fdf8ea;border-left:8px solid var(--pen)}
+.ans p{margin:0;font-size:clamp(22px,2.3vw,40px);line-height:1.22;font-weight:600;color:#9b2a20}
+.ans .src{margin-top:8px;font-size:clamp(16px,1.35vw,22px);font-weight:400;color:#4b5a72}
+.ans .note{margin-top:6px;font-size:clamp(15px,1.2vw,19px);color:#6a5a2a;font-weight:400}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(14px,1.6vw,24px);align-items:center}
+.big{font-size:clamp(18px,1.6vw,26px);font-weight:700;padding:8px 24px;min-height:56px}
+.b1{background:#14203a;color:#fff}
+.bok{background:var(--ok);color:#fff}
+.bno{background:#fff;color:#a3261a;border-color:#a3261a}
+.bq{background:#fff;color:#14203a;border-color:#c9d3e2}
+.hint{color:#6b778c;font-size:15px;margin-left:auto}
+.prize{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(14px,2vw,30px);margin-top:clamp(14px,1.6vw,24px)}
+.pc{width:clamp(110px,13vw,190px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;flex:none;border:6px solid var(--pen);color:var(--pen);
+ font:700 clamp(40px,5vw,80px)/1 Caveat,cursive;transform:rotate(-8deg);animation:stamp .45s ease-out}
+.pc.pu{background:var(--pen);color:#fff;font:700 clamp(18px,2vw,30px)/1.05 "Source Sans 3",sans-serif;padding:14%;transform:rotate(-4deg)}
+@keyframes stamp{from{transform:scale(1.6) rotate(-20deg);opacity:0}to{transform:scale(1) rotate(-8deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.pc{animation:none}.sheet{transition:none}}
+.pt{flex:1 1 300px}
+.pt h3{margin:0 0 4px;font-size:clamp(24px,2.4vw,40px);line-height:1.1}
+.pt p{margin:0;font-size:clamp(18px,1.7vw,28px)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pick button{background:#f4f6fa;border-color:#c9d3e2;color:#14203a;font-weight:600;font-size:clamp(16px,1.4vw,22px)}
+.pick button:hover{border-color:#14203a}
+.setup h2,.endc h2{margin:0 0 6px;font:700 clamp(28px,2.6vw,42px)/1.1 "Zilla Slab",Georgia,serif}
+.setup p{margin:0 0 12px;color:#4b5a72}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.row label{font-weight:600}
+select,input[type=text]{font:inherit;font-size:16px;min-height:44px;border:2px solid #c9d3e2;border-radius:10px;padding:6px 10px;color:#14203a;background:#fff}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0 14px}
+.qlist{max-height:44vh;overflow:auto;border:2px solid #e1e7f0;border-radius:12px;padding:4px 12px}
+.qlist h4{margin:12px 0 4px;font-size:16px;color:var(--navy)}
+.qi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;padding:6px 0;border-top:1px solid #eef2f7;font-size:16px;line-height:1.3}
+.qi input{width:22px;height:22px;margin-top:1px}
+.qi small{display:block;color:#6b778c}
+.endc ol{font-size:clamp(22px,2.4vw,38px);margin:10px 0 0;padding-left:1.4em}
+.endc li{padding:4px 0}
+.endc li b{font-family:"Zilla Slab",Georgia,serif;margin-left:12px}
+@media(max-width:600px){header{gap:6px 10px}.lq{flex-basis:100%;order:3}.hint{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header>
+  <h1>Nine out of Nine <span class="mk">9/9</span></h1>
+  <div class="lq"><b>How do you score 9 out of 9 on Tuesday?</b> Every question comes from your Performance Task 2 study guide.</div>
+  <button class="hb" id="bUndo" type="button">Undo</button>
+  <button class="hb" id="bSetup" type="button">Set up</button>
+  <button class="hb" id="bEnd" type="button">Finish</button>
+ </header>
+ <main class="board" id="board" aria-label="Answer sheet board"></main>
+ <footer class="scores" id="scores" aria-label="Scores"></footer>
+</div>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
+<script>
+{
+/* g = study guide group; n = question number in the guide; on = in the default game */
+const QS=[
+{id:1,g:"Step 1",n:"1",k:"Structure",on:1,q:"Is Performance Task 2 on paper or on a computer? When and where will you do it?",a:"On paper, written by hand. Tuesday 8 December, in our Pre-AP lesson (periods 3 to 4). Room to be confirmed.",s:"Study guide, Step 2"},
+{id:2,g:"Step 1",n:"2",k:"Structure",on:1,q:"Which historical reasoning skill is assessed?",a:"Comparison: what is similar and what is different.",s:"Study guide, Step 2"},
+{id:3,g:"Step 1",n:"3",k:"Structure",on:1,q:"How many sources will you get? Have you seen them before?",a:"Seven sources. All new: you have not seen them.",s:"Study guide, Step 2"},
+{id:4,g:"Step 1",n:"4",k:"Structure",on:1,q:"Name the three tasks and the marks for each. What is the total?",a:"A: Analyse the prompt and sources (2). B: Build the thesis from evidence (2). C: Create an essay outline (5). Total: 9.",s:"Study guide, Step 2 mark table"},
+{id:5,g:"Step 1",n:"5",k:"Structure",on:1,q:"Will you write a full essay or an essay outline?",a:"An essay outline. No full essay.",s:"Study guide, Step 2"},
+{id:6,g:"Step 1",n:"6",k:"Structure",on:1,q:"Task A: what should you do when you first read the prompt?",a:"Underline or circle the key words. Then explain the topic, and what you must write about, in your own words. That earns 1 mark.",s:"Study guide, Step 2 mark table"},
+{id:7,g:"Step 1",n:"7",k:"Structure",on:1,q:"Task A: how many sources must you connect accurately to the prompt to earn the source mark?",a:"At least four. (Try to use all seven.)",s:"Study guide, Step 2 mark table"},
+{id:8,g:"Step 1",n:"8",k:"Structure",on:1,q:"Task B: what three groups do you sort the evidence into?",a:"Unique to maritime empires. Unique to land-based empires. Common to both.",s:"Answer Booklet, Task B; your Power Log columns"},
+{id:9,g:"Step 1",n:"9",k:"Structure",on:1,q:"Task B: how many pieces of evidence must you sort to earn the sorting mark?",a:"At least four, in at least two groups, each with a note on why it fits.",s:"Study guide, Step 2 mark table"},
+{id:10,g:"Step 1",n:"10",k:"Structure",on:1,q:"Task B: how many outside facts earn the outside-evidence mark? What makes one count?",a:"Two. Each must be specific (who, what, when, and why it mattered for power) and must NOT be in the test sources.",s:"Study guide, Steps 2 and 6"},
+{id:11,g:"Step 1",n:"11",k:"Structure",on:1,q:"What is a counterclaim, and where does it go?",a:"The strongest point against your position. Your thesis recognises it (although ... / while ...), and it becomes body paragraph 3.",s:"Answer Booklet, Task B question 3"},
+{id:12,g:"Step 1",n:"12",k:"Structure",on:1,q:"What is context, and how long must it be?",a:"A bigger development before, during or after the period, linked to the topic. One or more FULL sentences: a phrase gets no mark.",s:"Study guide, Step 7"},
+{id:13,g:"Step 1",n:"13",k:"Structure",on:1,q:"Task C: which parts are full sentences, and which can be notes?",a:"Full sentences: context, thesis and topic sentences (the solid lines). Notes: supporting evidence (the dotted lines).",s:"Answer Booklet, Task C"},
+{id:14,g:"Step 3",n:"P1",k:"Power Log",on:1,q:"What is the difference between BUILDING power and KEEPING (maintaining) power?",a:"Building = gaining power: conquest, exploration, new colonies or trading posts. Keeping = holding it afterwards: government, taxes, religion, laws, diplomacy, controlling labour.",s:"Study guide, Step 3"},
+{id:15,g:"Step 3",n:"P2",k:"Power Log",on:1,q:"How can your Power Log give you outside evidence?",a:"Notes from lessons that are not in the test sources count as outside evidence: that is a Task B mark.",s:"Study guide, Step 3"},
+{id:16,g:"Step 3",n:"P3",k:"Power Log",on:1,q:"How can your Power Log help you write a counterclaim?",a:"Find the strongest evidence for the OTHER position: for example, a row where maritime and land-based empires used the same method, if you argue 'very different'.",s:"Study guide, Step 3"},
+{id:17,g:"Step 4",n:"1",kc:"4.1.A",k:"Knowledge",on:1,q:"Why did Portugal and Spain want direct access to African and Asian markets?",a:"To buy Asian goods (spices, silk) and West African gold directly, without paying Muslim and Italian middlemen, so costs were lower. The Reconquista also gave them a crusading drive.",s:"EK 4.1.A, Lessons 17-18"},
+{id:18,g:"Step 4",n:"2",kc:"4.1.B",k:"Knowledge",on:0,q:"Which technologies made long sea voyages possible?",a:"The compass, sternpost rudder, lateen sail and astrolabe (from Asia and the Muslim world) and Arab geographic knowledge, combined with European shipbuilding and metalwork.",s:"EK 4.1.B, Lessons 17-18"},
+{id:19,g:"Step 4",n:"3",kc:"4.1.C",k:"Knowledge",on:1,q:"How did Portugal set up and control its trading-post empire?",a:"Fortified trading posts on the coasts of Africa and Asia, such as Goa (1510) and Malacca (1511). Armed ships controlled sea trade; few large conquests inland.",s:"EK 4.1.C, Lessons 17-18"},
+{id:20,g:"Step 4",n:"4",kc:"4.1.C",k:"Knowledge",on:1,q:"How did Spain conquer territory in the Americas?",a:"Steel weapons, guns and horses; diseases; and allies who were enemies of the Aztecs. Cortés defeated the Aztecs (1519-21); Pizarro attacked the Inca from 1532.",s:"EK 4.1.C, Lessons 17-18"},
+{id:21,g:"Step 4",n:"5",kc:"4.2.A",k:"Knowledge",on:0,q:"How did European diseases help the conquest of the Americas?",a:"Smallpox and measles killed most people in many areas, because Amerindians had no immunity. This weakened resistance to conquest and settlement.",s:"EK 4.2.A, Lesson 19, CS 4.2"},
+{id:22,g:"Step 4",n:"6",kc:"4.2.B",k:"Knowledge",on:1,q:"Why were plantations and silver mines so important to European empires?",a:"Sugar and tobacco sold for big profits in Europe. Silver from Potosí and Zacatecas paid for Spain's wars and bought Asian goods. Taxes and profits paid for armies, navies and more colonies.",s:"EK 4.2.B, Lesson 19, CS 4.2"},
+{id:23,g:"Step 4",n:"7",kc:"4.2.C",k:"Knowledge",on:0,q:"Why did European empires rely more and more on enslaved African labour?",a:"Disease killed much of the Amerindian workforce and few Europeans came as servants, while plantations and mines needed more workers. Europeans forced enslaved Africans to do the work.",s:"EK 4.2.C, Lesson 19, CS 4.2"},
+{id:24,g:"Step 4",n:"8",kc:"4.3.A",k:"Knowledge",on:1,q:"Which European powers challenged Spain, and how did taxes and armed forces help them?",a:"England, France and the Netherlands. They centralised government and taxes and built professional armies and navies, which protected trade routes and colonies that brought in more taxes.",s:"EK 4.3.A, Lesson 20, Handout 4.3"},
+{id:25,g:"Step 4",n:"9",kc:"4.3.B",k:"Knowledge",on:1,q:"What was mercantilism?",a:"The belief that wealth is a fixed amount, measured in gold and silver, so a state should export more than it imports: tariffs on imports, colonies supplying raw materials, state-backed trading monopolies.",s:"EK 4.3.B, Lessons 20-21, CS 4.3"},
+{id:26,g:"Step 4",n:"10",kc:"4.3.B",k:"Knowledge",on:1,q:"What was a joint-stock company, and how did it help build empires?",a:"A company owned by many investors who buy shares and share the profit and the risk. The English East India Company (1600) and the Dutch East India Company (1602) paid for voyages, built forts and fought rivals.",s:"EK 4.3.B, Lesson 21, CS 4.3"},
+{id:27,g:"Step 4",n:"11",kc:"4.3.C",k:"Knowledge",on:1,q:"How did the silver trade connect the Americas, Europe and China?",a:"American silver crossed the Atlantic to Europe and the Pacific to Manila (from 1571). Europeans paid in silver for Chinese silk and porcelain and Asian cotton and spices, because China wanted silver.",s:"EK 4.3.C, Lesson 21, CS 4.3"},
+{id:28,g:"Step 4",n:"12",kc:"4.4.A",k:"Knowledge",on:1,q:"Why are the Ottoman, Safavid and Mughal empires called gunpowder empires?",a:"They used cannons and handguns to conquer land and beat rivals: Babur's Mughal victory at Panipat (1526); the Ottoman victory over the Safavids at Chaldiran (1514).",s:"EK 4.4.A, Lesson 22, Handout 4.4"},
+{id:29,g:"Step 4",n:"13",kc:"4.4.B",k:"Knowledge",on:1,q:"How did religious tolerance help some rulers keep power?",a:"Akbar (ruled 1556-1605) gave Hindus high posts and ended the jizya tax on non-Muslims in 1564; the Ottomans let Christians and Jews keep their faith as protected communities. Loyal subjects meant fewer revolts.",s:"EK 4.4.B, Lesson 23, Handout 4.4",n2:"Content Summary 4.4.B says the Mughals collected the jizya: Akbar abolished it in 1564 and Aurangzeb brought it back in 1679."},
+{id:30,g:"Step 4",n:"14",kc:"4.4.C",k:"Knowledge",on:0,q:"How was Safavid religious policy different, and why did it lead to wars?",a:"The Safavids made Shi'a Islam the state religion and turned against Sufi orders; the Ottomans and Mughals were Sunni. Sunni Ottomans and Shi'a Safavids fought many wars, e.g. Chaldiran (1514).",s:"EK 4.4.C, Lessons 22-23, Handout 4.4"},
+{id:31,g:"Step 4",n:"15",kc:"4.5.A",k:"Knowledge",on:1,q:"Who were the Manchus, and how did Qing China expand?",a:"A people from Manchuria, north-east of China. They took Beijing in 1644 and founded the Qing. They expanded by conquest (Taiwan 1683, Mongolia, Tibet) and tribute diplomacy, and roughly doubled China's territory.",s:"EK 4.5.A, Lessons 24-25, KC 4.5 handout"},
+{id:32,g:"Step 4",n:"16",kc:"4.5.A",k:"Knowledge",on:1,q:"What was the tribute system, and how did it help keep imperial power?",a:"Neighbouring rulers (e.g. in Korea and Vietnam) sent gifts and accepted the emperor as superior; in return they got gifts, trade and recognition. It kept borders peaceful and put China at the centre.",s:"EK 4.5.A, Lessons 24-25, KC 4.5 handout"},
+{id:33,g:"Step 4",n:"17",kc:"4.5.A",k:"Knowledge",on:0,q:"How did Chinese rulers use older traditions to keep their authority?",a:"The Qing kept Confucian principles and the civil service examinations and supported Chinese learning and art. The emperor also showed himself in different roles to different peoples.",s:"EK 4.5.A, Lesson 25, KC 4.5 handout"},
+{id:34,g:"Step 4",n:"18",kc:"4.5.B",k:"Knowledge",on:1,q:"How and why did Russia expand east, and what happened to nomadic peoples?",a:"After Moscow broke free of the Golden Horde (1480), Russia pushed across the Urals into Siberia for furs and land, with Cossacks, forts and settlers. Nomadic peoples lost their independence and paid fur tribute (yasak).",s:"EK 4.5.B, Lessons 24-25, KC 4.5 handout"},
+{id:35,g:"Step 4",n:"19",kc:"4.5.C",k:"Knowledge",on:1,q:"How did Peter the Great try to make Russia stronger?",a:"Peter (ruled 1682-1725) modernised the army, built a navy, fought Sweden for the Baltic, founded St Petersburg (1703) and copied Western technology and education.",s:"EK 4.5.C, Lesson 26, KC 4.5 handout"},
+{id:36,g:"Step 4",n:"20",kc:"4.5.C",k:"Knowledge",on:0,q:"How were Russian and Chinese attitudes to the West different?",a:"Russia copied Western technology and ideas. Qing China, with a strong economy, saw little need: in 1793 Qianlong told George III that China needed nothing from Britain.",s:"EK 4.5.C, Lesson 26, KC 4.5 handout"},
+{id:37,g:"Step 8",n:"21",k:"Big question",on:0,q:"How did BOTH maritime and land-based empires use military technology to expand?",a:"e.g. Maritime: Spanish guns, steel and horses against the Aztecs (1519-21). Land-based: Babur's cannon at Panipat (1526), or Russian forts and firearms in Siberia.",s:"KC 4.1, 4.4, 4.5"},
+{id:38,g:"Step 8",n:"22",k:"Big question",on:0,q:"How did different types of empire create wealth?",a:"e.g. Maritime: plantations, silver mines and trading companies (Potosí silver; the Dutch East India Company). Land-based: taxing farmland, tribute, and furs from Siberia (yasak).",s:"KC 4.2, 4.3, 4.5"},
+{id:39,g:"Step 8",n:"23",k:"Big question",on:0,q:"Why might two different types of empire keep power in similar ways?",a:"Both ruled many different peoples over huge areas, so both needed force, taxes, religion and local allies: e.g. Spanish missionaries in the Americas; Akbar's Hindu generals and officials.",s:"KC 4.1 to 4.5"}
+];
+const RULES={"Knowledge":"For the points: the main idea AND a specific example (who, what or when).","Big question":"For the points: one maritime AND one land-based example."};
+const PU={
+ full:{t:"Full marks",d:"Your table scores 9 out of 9: +50."},
+ time:{t:"Out of time",d:"You never finished Task C: lose half your points."},
+ extra:{t:"Extra time",d:"Every other table gives you 10 points."},
+ outside:{t:"Outside fact",d:"Take 20 points from a table you choose.",tg:1},
+ peer:{t:"Peer marking",d:"Swap scores with a table you choose.",tg:1},
+ context:{t:"Context bonus",d:"Double your points (at least +10)."}
+};
+const KEY="nineOutOfNine.v1";
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const qById=id=>QS.find(x=>x.id===id);
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const label=q=>"Study guide "+q.g+", "+(q.g==="Step 1"||q.g==="Step 8"?"Q":q.g==="Step 4"?"Q":"")+q.n+(q.kc?" · EK "+q.kc:"");
+let S=null,C=null,timer=null;
+const hist=[];
+
+function newGame(cfg){
+ const ids=cfg.sel.slice();
+ if(cfg.shuffle)shuf(ids);
+ const n=ids.length;
+ const pus=cfg.pu?shuf(Object.keys(PU)).concat(shuf(Object.keys(PU))).slice(0,Math.round(n*0.2)):[];
+ const prizes=ids.map((_,i)=>i<pus.length?{t:"pu",k:pus[i]}:{t:"pts",v:10*(1+Math.floor(Math.random()*5))});
+ shuf(prizes);
+ S={teams:cfg.names.map(x=>({n:x,s:0})),turn:0,cfg:cfg,tiles:ids.map((id,i)=>({q:id,p:prizes[i],done:false,w:null,lab:"",r:((i*37)%7-3)*0.6}))};
+ hist.length=0;save();
+}
+function defaults(){return {names:[1,2,3,4,5,6].map(i=>"Table "+i),sel:QS.filter(x=>x.on).map(x=>x.id),shuffle:true,pu:true}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&d.tiles&&d.teams)return d}catch(e){}return null}
+function snap(){hist.push(JSON.stringify({teams:S.teams,turn:S.turn,tiles:S.tiles}));if(hist.length>60)hist.shift()}
+
+function renderBoard(){
+ const n=S.tiles.length,cols=n<=12?4:n<=24?6:n<=35?7:8,rows=Math.ceil(n/cols);
+ const b=$("#board");b.style.gridTemplateColumns="repeat("+cols+",minmax(0,1fr))";b.style.gridTemplateRows="repeat("+rows+",minmax(0,1fr))";
+ b.innerHTML=S.tiles.map((t,i)=>{
+  if(!t.done)return '<div class="cell"><button class="sheet" type="button" style="--r:'+(t.r||0)+'deg" data-i="'+i+'" aria-label="Sheet '+(i+1)+'"><span class="num">'+(i+1)+'</span></button></div>';
+  const who=t.w===null?"No one":esc(S.teams[t.w]?S.teams[t.w].n:"");
+  return '<div class="cell"><div class="sheet done" aria-label="Sheet '+(i+1)+' used">'+(t.w===null?"":'<span class="tick" aria-hidden="true">&#10003;</span>')+'<span class="num">'+who+'<small>'+esc(t.lab)+'</small></span></div></div>';
+ }).join("");
+}
+function renderScores(){
+ $("#scores").innerHTML=S.teams.map((t,i)=>'<div class="team'+(i===S.turn?" cur":"")+'"><button class="tn" type="button" data-turn="'+i+'" title="Make it this table\'s turn">'+esc(t.n)+'</button><span class="sc">'+t.s+'</span><span class="adj"><button type="button" data-adj="'+i+'" data-v="-10" aria-label="Minus 10">−10</button><button type="button" data-adj="'+i+'" data-v="10" aria-label="Plus 10">+10</button></span></div>').join("");
+}
+function render(){renderBoard();renderScores();save()}
+
+function openOv(html){$("#card").innerHTML=html;$("#ov").classList.add("on")}
+function closeOv(){$("#ov").classList.remove("on");$("#card").innerHTML="";C=null;stopTimer()}
+function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+
+function openTile(i){
+ const t=S.tiles[i];if(!t||t.done)return;
+ C={i:i,ph:"q",actor:S.turn};drawCard();
+ const start=Date.now(),dur=30000;stopTimer();
+ timer=setInterval(()=>{const el=$("#tbar");if(!el){stopTimer();return}const f=Math.max(0,1-(Date.now()-start)/dur);el.firstChild.style.transform="scaleX("+f+")";if(f===0){el.classList.add("out");stopTimer()}},200);
+}
+function drawCard(){
+ const t=S.tiles[C.i],q=qById(t.q),team=S.teams[C.actor];
+ let h='<div class="top"><span class="tag">Sheet '+(C.i+1)+' · '+esc(q.k)+' · '+esc(label(q))+'</span><span class="who">'+esc(team.n)+' answers</span></div>';
+ h+='<p class="q">'+esc(q.q)+'</p>';
+ if(RULES[q.k])h+='<p class="rule">'+esc(RULES[q.k])+'</p>';
+ if(C.ph==="q"){
+  h+='<div class="bar" id="tbar"><i></i></div><div class="acts"><button class="big b1" type="button" data-act="show">Show answer</button><span class="hint">Every table writes on its whiteboard. Keys: A answer, C correct, W wrong</span></div>';
+ }else{
+  h+='<div class="ans"><p>'+esc(q.a)+'</p><div class="src">Where to look: '+esc(q.s)+'</div>'+(q.n2?'<div class="note">Teacher note: '+esc(q.n2)+'</div>':'')+'</div>';
+  if(C.ph==="a")h+='<div class="acts"><button class="big bok" type="button" data-act="ok">Correct</button><button class="big bno" type="button" data-act="no">Wrong</button></div>';
+  if(C.ph==="steal")h+='<div class="acts"><b style="font-size:clamp(18px,1.6vw,26px)">Steal: which table has it right on its whiteboard?</b></div><div class="pick">'+S.teams.map((x,j)=>j===C.actor?"":'<button type="button" data-steal="'+j+'">'+esc(x.n)+'</button>').join("")+'<button type="button" data-steal="-1">No one</button></div>';
+  if(C.ph==="prize"||C.ph==="target")h+=prizeHtml();
+ }
+ $("#card").innerHTML=h;$("#ov").classList.add("on");
+ if(C.ph==="q"||C.ph==="prize"){const f=$('#card [data-act="show"],#card [data-act="close"]');if(f)f.focus()}
+}
+function prizeHtml(){
+ const t=S.tiles[C.i],p=t.p;
+ if(C.win===null)return '<div class="prize"><div class="pc">'+(p.t==="pts"?"+"+p.v:'0')+'</div><div class="pt"><h3>No points this time</h3><p>'+(p.t==="pts"?"The sheet was worth "+p.v+".":"The sheet hid: "+esc(PU[p.k].t)+".")+'</p></div></div><div class="acts"><button class="big b1" type="button" data-act="close">Back to the board</button></div>';
+ const name=esc(S.teams[C.win].n);
+ if(p.t==="pts")return '<div class="prize"><div class="pc">+'+p.v+'</div><div class="pt"><h3>'+name+' wins '+p.v+'</h3><p>'+(C.stole?"Stolen!":"")+'</p></div></div><div class="acts"><button class="big b1" type="button" data-act="close">Back to the board</button></div>';
+ const u=PU[p.k];
+ let h='<div class="prize"><div class="pc pu">'+esc(u.t)+'</div><div class="pt"><h3>'+name+': '+esc(u.t)+'</h3><p>'+esc(u.d)+'</p>';
+ if(C.ph==="target")h+='<div class="pick">'+S.teams.map((x,j)=>j===C.win?"":'<button type="button" data-tg="'+j+'">'+esc(x.n)+' ('+x.s+')</button>').join("")+'</div></div></div>';
+ else h+='<p style="margin-top:8px;color:#4b5a72">'+esc(C.msg||"")+'</p></div></div><div class="acts"><button class="big b1" type="button" data-act="close">Back to the board</button></div>';
+ return h;
+}
+function award(win,stole){
+ const t=S.tiles[C.i];t.done=true;t.w=win;C.win=win;C.stole=stole;
+ if(win===null){t.lab="";C.ph="prize";render();drawCard();return}
+ const p=t.p,me=S.teams[win];
+ if(p.t==="pts"){me.s+=p.v;t.lab="+"+p.v;C.ph="prize"}
+ else{
+  t.lab=PU[p.k].t;
+  if(PU[p.k].tg){C.ph="target"}
+  else{
+   if(p.k==="full"){me.s+=50;C.msg=me.n+" now has "+me.s+"."}
+   if(p.k==="time"){const l=Math.ceil(me.s/2);me.s-=l;C.msg=me.n+" loses "+l+"."}
+   if(p.k==="context"){const g=Math.max(10,me.s);me.s+=g;C.msg=me.n+" gains "+g+"."}
+   if(p.k==="extra"){let g=0;S.teams.forEach((x,j)=>{if(j!==win){const v=Math.min(10,Math.max(0,x.s));x.s-=v;g+=v}});me.s+=g;C.msg=me.n+" collects "+g+"."}
+   C.ph="prize";
+  }
+ }
+ render();drawCard();
+}
+function target(j){
+ const t=S.tiles[C.i],me=S.teams[C.win],o=S.teams[j];
+ if(t.p.k==="outside"){const v=Math.min(20,Math.max(0,o.s));o.s-=v;me.s+=v;C.msg=me.n+" takes "+v+" from "+o.n+"."}
+ if(t.p.k==="peer"){const x=me.s;me.s=o.s;o.s=x;C.msg=me.n+" and "+o.n+" swap scores."}
+ C.ph="prize";render();drawCard();
+}
+function finishTile(){
+ if(!C)return;
+ if(C.ph==="prize"){S.turn=(C.actor+1)%S.teams.length;render()}
+ closeOv();
+}
+
+function openSetup(){
+ const cfg=(S&&S.cfg)||defaults();
+ const groups=[["Step 1","Step 1: Structure quiz"],["Step 3","Step 3: Power Log"],["Step 4","Step 4: Knowledge diagnostic"],["Step 8","Step 8: Comparison questions"]];
+ let h='<div class="setup"><h2>Set up a new game</h2><p>Starting a new game resets the scores and the board. Every question comes from the Performance Task 2 study guide; tick or untick to choose.</p>';
+ h+='<div class="row"><label for="nTeams">Teams</label><select id="nTeams">'+[2,3,4,5,6,7,8].map(k=>'<option'+(k===cfg.names.length?" selected":"")+'>'+k+'</option>').join("")+'</select>';
+ h+='<label><input type="checkbox" id="optShuf"'+(cfg.shuffle?" checked":"")+'> Shuffle the sheets</label><label><input type="checkbox" id="optPu"'+(cfg.pu?" checked":"")+'> Power-ups (about 1 sheet in 5)</label></div>';
+ h+='<div class="names" id="names"></div>';
+ h+='<div class="row"><b id="qCount"></b><button class="bq" type="button" data-act="qdef">Default '+QS.filter(x=>x.on).length+'</button><button class="bq" type="button" data-act="qall">All '+QS.length+'</button><button class="bq" type="button" data-act="qnone">None</button></div><div class="qlist">';
+ groups.forEach(g=>{h+='<h4>'+esc(g[1])+'</h4>'+QS.filter(x=>x.g===g[0]).map(x=>'<label class="qi"><input type="checkbox" id="q-'+x.id+'" data-q="'+x.id+'"'+(cfg.sel.includes(x.id)?" checked":"")+'><span>'+esc(x.n+". "+x.q)+'<small>'+esc(x.k)+(x.kc?" · EK "+x.kc:"")+'</small></span></label>').join("")});
+ h+='</div><div class="acts"><button class="big b1" type="button" data-act="start">Start new game</button><button class="big bq" type="button" data-act="cancel">Cancel</button></div></div>';
+ openOv(h);drawNames(cfg.names);countQ();
+}
+function drawNames(prev){
+ const k=+$("#nTeams").value,cur=[...document.querySelectorAll("#names input")].map(x=>x.value);
+ const src=cur.length?cur:prev;
+ $("#names").innerHTML=Array.from({length:k},(_,i)=>'<input type="text" id="tname'+i+'" aria-label="Team '+(i+1)+' name" value="'+esc(src[i]||("Table "+(i+1)))+'">').join("");
+}
+function countQ(){const n=document.querySelectorAll(".qlist input:checked").length;$("#qCount").textContent=n+" questions selected"}
+function startFromSetup(){
+ const sel=[...document.querySelectorAll(".qlist input:checked")].map(x=>+x.dataset.q);
+ if(sel.length<2){$("#qCount").textContent="Select at least 2 questions";return}
+ const names=[...document.querySelectorAll("#names input")].map((x,i)=>x.value.trim()||("Table "+(i+1)));
+ newGame({names:names,sel:sel,shuffle:$("#optShuf").checked,pu:$("#optPu").checked});closeOv();render();
+}
+function openEnd(){
+ const r=S.teams.map(t=>({n:t.n,s:t.s})).sort((a,b)=>b.s-a.s);
+ const left=S.tiles.filter(t=>!t.done).length;
+ openOv('<div class="endc"><h2>Final scores</h2><p style="color:#4b5a72;margin:0">'+(left?left+" sheets left unmarked.":"Every sheet marked.")+'</p><ol>'+r.map(x=>'<li>'+esc(x.n)+'<b>'+x.s+'</b></li>').join("")+'</ol><div class="acts"><button class="big b1" type="button" data-act="cancel">Back to the board</button><button class="big bq" type="button" data-act="setup">New game</button></div></div>');
+}
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.i!==undefined){openTile(+b.dataset.i);return}
+ if(b.dataset.turn!==undefined){S.turn=+b.dataset.turn;render();return}
+ if(b.dataset.adj!==undefined){snap();S.teams[+b.dataset.adj].s+=(+b.dataset.v);render();return}
+ if(b.dataset.steal!==undefined){const j=+b.dataset.steal;award(j<0?null:j,j>=0);return}
+ if(b.dataset.tg!==undefined){target(+b.dataset.tg);return}
+ const a=b.dataset.act;
+ if(a==="show"&&C){stopTimer();C.ph="a";drawCard()}
+ else if(a==="ok"&&C){snap();award(C.actor,false)}
+ else if(a==="no"&&C){snap();C.ph="steal";drawCard()}
+ else if(a==="close")finishTile();
+ else if(a==="cancel")closeOv();
+ else if(a==="setup")openSetup();
+ else if(a==="start")startFromSetup();
+ else if(a==="qdef"||a==="qall"||a==="qnone"){document.querySelectorAll(".qlist input").forEach(x=>{const q=qById(+x.dataset.q);x.checked=a==="qall"||(a==="qdef"&&!!q.on)});countQ()}
+});
+document.addEventListener("change",e=>{if(e.target.id==="nTeams")drawNames([]);if(e.target.closest&&e.target.closest(".qlist"))countQ()});
+$("#bSetup").addEventListener("click",openSetup);
+$("#bEnd").addEventListener("click",openEnd);
+$("#bUndo").addEventListener("click",()=>{const h=hist.pop();if(!h)return;const d=JSON.parse(h);S.teams=d.teams;S.turn=d.turn;S.tiles=d.tiles;closeOv();render()});
+document.addEventListener("keydown",e=>{
+ if(!C||e.target.tagName==="INPUT")return;
+ const k=e.key.toLowerCase();
+ if(k==="a"&&C.ph==="q"){stopTimer();C.ph="a";drawCard()}
+ else if(k==="c"&&C.ph==="a"){snap();award(C.actor,false)}
+ else if(k==="w"&&C.ph==="a"){snap();C.ph="steal";drawCard()}
+ else if((k==="escape"||k==="enter")&&C.ph==="prize"){e.preventDefault();finishTile()}
+ else if(k==="escape"&&C.ph==="q"){closeOv()}
+});
+
+function start(d){
+ S=(d&&d.tiles&&d.teams)?d:load();
+ if(!S)newGame(defaults());
+ render();
+}
+if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(()=>S);
+if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(start);else start(window.claude&&window.claude.hot&&window.claude.hot.data);
+}
+</script>
+</body>
+</html>
