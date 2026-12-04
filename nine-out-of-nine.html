@@ -166,7 +166,7 @@ const PU={
  peer:{t:"Peer marking",d:"Swap scores with a table you choose.",tg:1},
  context:{t:"Context bonus",d:"Double your points (at least +10)."}
 };
-const KEY="nineOutOfNine.v1";
+const KEY="nineOutOfNine.v2";
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const qById=id=>QS.find(x=>x.id===id);
@@ -175,8 +175,20 @@ const label=q=>"Study guide "+q.g+", "+(q.g==="Step 1"||q.g==="Step 8"?"Q":q.g==
 let S=null,C=null,timer=null;
 const hist=[];
 
+function pickSome(sel,n){
+ /* n sheets from the ticked questions, keeping the same mix of question types */
+ if(!n||n>=sel.length)return sel.slice();
+ const groups={};sel.forEach(id=>{const k=qById(id).k;(groups[k]=groups[k]||[]).push(id)});
+ const keys=Object.keys(groups),tot=sel.length;
+ const q=keys.map(k=>({k:k,ex:n*groups[k].length/tot}));
+ q.forEach(x=>x.take=Math.floor(x.ex));
+ let left=n-q.reduce((a,x)=>a+x.take,0);
+ q.slice().sort((a,b)=>(b.ex-b.take)-(a.ex-a.take)).forEach(x=>{if(left>0){x.take++;left--}});
+ let out=[];q.forEach(x=>{out=out.concat(shuf(groups[x.k].slice()).slice(0,x.take))});
+ return sel.filter(id=>out.includes(id));
+}
 function newGame(cfg){
- const ids=cfg.sel.slice();
+ const ids=pickSome(cfg.sel,cfg.n);
  if(cfg.shuffle)shuf(ids);
  const n=ids.length;
  const pus=cfg.pu?shuf(Object.keys(PU)).concat(shuf(Object.keys(PU))).slice(0,Math.round(n*0.2)):[];
@@ -185,7 +197,7 @@ function newGame(cfg){
  S={teams:cfg.names.map(x=>({n:x,s:0})),turn:0,cfg:cfg,tiles:ids.map((id,i)=>({q:id,p:prizes[i],done:false,w:null,lab:"",r:((i*37)%7-3)*0.6}))};
  hist.length=0;save();
 }
-function defaults(){return {names:[1,2,3,4,5,6].map(i=>"Table "+i),sel:QS.filter(x=>x.on).map(x=>x.id),shuffle:true,pu:true}}
+function defaults(){return {names:[1,2,3,4,5,6].map(i=>"Table "+i),sel:QS.filter(x=>x.on).map(x=>x.id),n:18,shuffle:true,pu:true}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&d.tiles&&d.teams)return d}catch(e){}return null}
 function snap(){hist.push(JSON.stringify({teams:S.teams,turn:S.turn,tiles:S.tiles}));if(hist.length>60)hist.shift()}
@@ -274,8 +286,9 @@ function finishTile(){
 function openSetup(){
  const cfg=(S&&S.cfg)||defaults();
  const groups=[["Step 1","Step 1: Structure quiz"],["Step 3","Step 3: Power Log"],["Step 4","Step 4: Knowledge diagnostic"],["Step 8","Step 8: Comparison questions"]];
- let h='<div class="setup"><h2>Set up a new game</h2><p>Starting a new game resets the scores and the board. Every question comes from the Performance Task 2 study guide; tick or untick to choose.</p>';
+ let h='<div class="setup"><h2>Set up a new game</h2><p>Starting a new game resets the scores and the board. Every question comes from the Performance Task 2 study guide. Choose how many sheets go on the board: the game draws them from the ticked questions, keeping the same mix of question types.</p>';
  h+='<div class="row"><label for="nTeams">Teams</label><select id="nTeams">'+[2,3,4,5,6,7,8].map(k=>'<option'+(k===cfg.names.length?" selected":"")+'>'+k+'</option>').join("")+'</select>';
+ h+='<label for="nSheets">Sheets on the board</label><select id="nSheets">'+[[12,"12 (about 10 min)"],[18,"18 (about 15 min)"],[24,"24 (about 20 min)"],[0,"All ticked"]].map(o=>'<option value="'+o[0]+'"'+(o[0]===(cfg.n===undefined?18:cfg.n)?" selected":"")+'>'+o[1]+'</option>').join("")+'</select>';
  h+='<label><input type="checkbox" id="optShuf"'+(cfg.shuffle?" checked":"")+'> Shuffle the sheets</label><label><input type="checkbox" id="optPu"'+(cfg.pu?" checked":"")+'> Power-ups (about 1 sheet in 5)</label></div>';
  h+='<div class="names" id="names"></div>';
  h+='<div class="row"><b id="qCount"></b><button class="bq" type="button" data-act="qdef">Default '+QS.filter(x=>x.on).length+'</button><button class="bq" type="button" data-act="qall">All '+QS.length+'</button><button class="bq" type="button" data-act="qnone">None</button></div><div class="qlist">';
@@ -288,12 +301,12 @@ function drawNames(prev){
  const src=cur.length?cur:prev;
  $("#names").innerHTML=Array.from({length:k},(_,i)=>'<input type="text" id="tname'+i+'" aria-label="Team '+(i+1)+' name" value="'+esc(src[i]||("Table "+(i+1)))+'">').join("");
 }
-function countQ(){const n=document.querySelectorAll(".qlist input:checked").length;$("#qCount").textContent=n+" questions selected"}
+function countQ(){const n=document.querySelectorAll(".qlist input:checked").length,k=+($("#nSheets")?$("#nSheets").value:0);$("#qCount").textContent=n+" questions ticked; "+(k&&k<n?k:n)+" go on the board"}
 function startFromSetup(){
  const sel=[...document.querySelectorAll(".qlist input:checked")].map(x=>+x.dataset.q);
  if(sel.length<2){$("#qCount").textContent="Select at least 2 questions";return}
  const names=[...document.querySelectorAll("#names input")].map((x,i)=>x.value.trim()||("Table "+(i+1)));
- newGame({names:names,sel:sel,shuffle:$("#optShuf").checked,pu:$("#optPu").checked});closeOv();render();
+ newGame({names:names,sel:sel,n:+$("#nSheets").value,shuffle:$("#optShuf").checked,pu:$("#optPu").checked});closeOv();render();
 }
 function openEnd(){
  const r=S.teams.map(t=>({n:t.n,s:t.s})).sort((a,b)=>b.s-a.s);
@@ -318,7 +331,7 @@ document.addEventListener("click",e=>{
  else if(a==="start")startFromSetup();
  else if(a==="qdef"||a==="qall"||a==="qnone"){document.querySelectorAll(".qlist input").forEach(x=>{const q=qById(+x.dataset.q);x.checked=a==="qall"||(a==="qdef"&&!!q.on)});countQ()}
 });
-document.addEventListener("change",e=>{if(e.target.id==="nTeams")drawNames([]);if(e.target.closest&&e.target.closest(".qlist"))countQ()});
+document.addEventListener("change",e=>{if(e.target.id==="nTeams")drawNames([]);if(e.target.id==="nSheets"||(e.target.closest&&e.target.closest(".qlist")))countQ()});
 $("#bSetup").addEventListener("click",openSetup);
 $("#bEnd").addEventListener("click",openEnd);
 $("#bUndo").addEventListener("click",()=>{const h=hist.pop();if(!h)return;const d=JSON.parse(h);S.teams=d.teams;S.turn=d.turn;S.tiles=d.tiles;closeOv();render()});
