@@ -3,6 +3,7 @@ Website: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/
 This plain-text file lists everything on the site, with stable addresses, so that a pacing guide, lesson plan, booklet or homework can link to it.
 
 RULES
+- "Course map" (map.html) is the underground-style map of topics, skills and work. "Roadmap" (roadmap.html) is the two-column knowledge and skills progression.
 - The site holds no teaching dates, deadlines, secure assessment material or College Board text.
 - Link to a topic with its Essential Knowledge code, for example https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/sources.html#5.1.B
 - Colours: blue is knowledge, magenta is skills, yellow is work students must do (homework, checkpoints, performance tasks).
@@ -11,6 +12,7 @@ RULES
 PAGES
 - Front page: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/index.html
 - Course map: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/map.html
+- Knowledge and skills roadmap: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/roadmap.html
 - Sources: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/sources.html
 - Words: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/words.html
 - Historians’ Tools: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/tools.html
@@ -18,23 +20,23 @@ PAGES
 - Homework: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html
 - Search: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/search.html
 
-UNIT 3 COURSE MAP
-- 5.1 Causes of revolutions | concepts: Reason, authority, privilege | skill: Source interrogation (Observation, inference, evidence) | main thinking: causation | tools: 2, 3
-- 5.2 Effects of revolutions | concepts: Rights, liberalism, political change | skill: Evidence-based explanation (Causation and comparison) | main thinking: causation | tools: 5, 7
-- 5.3 First Industrial Revolution | concepts: Capitalism, production, labour | skill: Analytical writing (Claims, evidence and paragraphs) | main thinking: causation | tools: 10, 11
-- 5.4 Second Industrial Revolution | concepts: Technology, global markets | skill: Continuity and change (Evidence organisation and thesis) | main thinking: continuity and change | tools: 8, 9
-- 5.5 Imperial expansion | concepts: Imperialism, economic dependency | skill: Argument development (Context and counterclaims) | main thinking: continuity and change | tools: 10, 12
-- 5.6 Reactions to imperialism | concepts: Resistance, modernisation | skill: Essay construction (Connected arguments) | main thinking: comparison | tools: 7, 12
-- 5.7 Consequences of industrialisation | concepts: Class, migration, socialism | skill: Independent extended writing (Complexity and evaluation) | main thinking: causation | tools: 13
+UNIT 3 KNOWLEDGE AND SKILLS ROADMAP
+- 5.1 Causes of revolutions | concepts: Reason, authority, privilege | skill: Source interrogation (Observation, inference, evidence) | main thinking: causation | tools: 2, 3, 6, 10
+- 5.2 Effects of revolutions | concepts: Rights, liberalism, political change | skill: Evidence-based explanation (Causation and comparison) | main thinking: causation | tools: 1, 9
+- 5.3 First Industrial Revolution | concepts: Capitalism, production, labour | skill: Analytical writing (Claims, evidence and paragraphs) | main thinking: causation | tools: 5, 6, 11, 13
+- 5.4 Second Industrial Revolution | concepts: Technology, global markets | skill: Continuity and change (Evidence organisation and thesis) | main thinking: continuity and change | tools: 2, 4, 8, 12, 13
+- 5.5 Imperial expansion | concepts: Imperialism, economic dependency | skill: Argument development (Context and counterclaims) | main thinking: continuity and change | tools: 3, 8, 10
+- 5.6 Reactions to imperialism | concepts: Resistance, modernisation | skill: Essay construction (Connected arguments) | main thinking: comparison | tools: 7, 12, 13
+- 5.7 Consequences of industrialisation | concepts: Class, migration, socialism | skill: Independent extended writing (Complexity and evaluation) | main thinking: causation | tools: 6, 9
 
-UNIT 4 COURSE MAP
-- 6.1 World War I | concepts: Nationalism, alliances, sovereignty | skill: Causal explanation (Sources, causal chains, consequences) | tools: 2, 5
-- 6.2 Revolutions in Mexico, Russia and China | concepts: Revolution, reform, ideology | skill: Comparison (Comparative paragraphs) | tools: 7, 11
-- 6.3 Economy and state between the wars | concepts: Economic crisis, fascism, militarism | skill: Judging importance (Texts, data and ranked effects) | tools: 4, 6
-- 6.4 World War II and the end of empires | concepts: Human rights, decolonisation | skill: Context across regions (Maps, texts and wider context) | tools: 4, 7
-- 6.5 A global Cold War | concepts: Ideology, containment, non-alignment | skill: Qualified claims (Comparison and outside knowledge) | tools: 7, 10
-- 6.6 Foundations of globalisation | concepts: Neoliberalism, global institutions | skill: Multi-paragraph argument (Connected effects) | tools: 11, 12
-- 6.7 Impact of globalisation | concepts: Environment, inequality, interdependence | skill: Full independent essay (Plan, write and revise) | tools: 12, 13
+UNIT 4 KNOWLEDGE AND SKILLS ROADMAP
+- 6.1 World War I | concepts: Nationalism, alliances, sovereignty | skill: Causal explanation (Sources, causal chains, consequences) | tools: 2, 6
+- 6.2 Revolutions in Mexico, Russia and China | concepts: Revolution, reform, ideology | skill: Comparison (Comparative paragraphs) | tools: 7
+- 6.3 Economy and state between the wars | concepts: Economic crisis, fascism, militarism | skill: Judging importance (Texts, data and ranked effects) | tools: 6
+- 6.4 World War II and the end of empires | concepts: Human rights, decolonisation | skill: Context across regions (Maps, texts and wider context) | tools: 5, 7
+- 6.5 A global Cold War | concepts: Ideology, containment, non-alignment | skill: Qualified claims (Comparison and outside knowledge) | tools: 2
+- 6.6 Foundations of globalisation | concepts: Neoliberalism, global institutions | skill: Multi-paragraph argument (Connected effects)
+- 6.7 Impact of globalisation | concepts: Environment, inequality, interdependence | skill: Full independent essay (Plan, write and revise)
 
 HISTORIANS’ TOOLS (each file has a worked example and a blank version)
 - Tool 1. Content Exploration Organiser | Historical and Geographic Knowledge | codes: HK, CU, CL | page: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/tools/1.html | PDF: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/files/tool-01-content-exploration.pdf | Word: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/files/tool-01-content-exploration.docx
@@ -78,14 +80,14 @@ UNIT 3 EXTERNAL SOURCES
     - [Watch] The Seven Years’ War (Crash Course video) https://www.youtube.com/watch?v=5vKGU3aEGss
     - [Original source] Thomas Paine, Common Sense (1776) (A pamphlet arguing for American independence) https://www.gutenberg.org/ebooks/147
   5.1.C Unequal societies: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/sources.html#5.1.C
-    - [Watch] What caused the French Revolution? (TED-Ed video) https://ed.ted.com/lessons/what-caused-the-french-revolution-tom-mullaney
+    - [Watch] What caused the French Revolution? (TED-Ed video) https://ed.ted.com/lessons/what-caused-the-french-revolution-tom-mullaney [set for HW5.1.B–C]
     - [Original source] Sieyès, What is the Third Estate? (1789) (Who should count as the nation?) https://sourcebooks.web.fordham.edu/mod/sieyes.asp
 
 5.2 Effects of the Atlantic Revolutions
   5.2.A New states in the Americas: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/sources.html#5.2.A
     - [Original source] US Declaration of Independence (1776) (Avalon Project, Yale) https://avalon.law.yale.edu/18th_century/declare.asp
     - [Original source] Toussaint L’Ouverture (A leader of the Haitian Revolution in his own words) https://college.cengage.com/history/primary/haiti.htm
-    - [Read] Haiti’s founding father (The Conversation on Dessalines) https://theconversation.com/meet-haitis-founding-father-whose-black-revolution-was-too-radical-for-thomas-jefferson-101963
+    - [Read] Haiti’s founding father (The Conversation on Dessalines) https://theconversation.com/meet-haitis-founding-father-whose-black-revolution-was-too-radical-for-thomas-jefferson-101963 [set for HW5.2.A–C]
     - [Original source] Simón Bolívar, Letter from Jamaica (1815) (Why should Spanish America be free?) https://www.fransamaltingvongeusau.com/documents/njno/GL.%2006.%20Bolivar,%20jamaica%20letter.pdf
   5.2.B France in revolution: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/sources.html#5.2.B
     - [Original source] Declaration of the Rights of Man (1789) (Avalon Project, Yale) https://avalon.law.yale.edu/18th_century/rightsof.asp
@@ -100,11 +102,11 @@ UNIT 3 EXTERNAL SOURCES
   5.3.A Why Britain first: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/sources.html#5.3.A
     - [Read] The British Industrial Revolution (Gregory Clark, university reading. Challenging) http://faculty.econ.ucdavis.edu/faculty/gclark/ecn110b/readings/chapter2-2002.pdf
     - [Read] Did farming changes lead to industry? (WorldAtlas) https://www.worldatlas.com/articles/did-the-british-agricultural-revolution-lead-to-the-industrial-revolution.html
-    - [Read] Coal was king (But did coal always make countries rich?) https://theconversation.com/coal-was-king-of-the-industrial-revolution-but-not-always-the-path-to-a-modern-economy-54107
+    - [Read] Coal was king (But did coal always make countries rich?) https://theconversation.com/coal-was-king-of-the-industrial-revolution-but-not-always-the-path-to-a-modern-economy-54107 [set for HW5.3.A–B]
     - [Read] Slavery and Manchester (Where some of the money came from) https://revealinghistories.org.uk/how-did-money-from-slavery-help-develop-greater-manchester/articles/fuelling-the-industrial-revolution.html
     - [Read] The Industrial Revolution (British Library article) https://www.britishlibrary.cn/en/articles/the-industrial-revolution/
     - [Read] Was slavery the engine of growth? (Digital History) https://www.digitalhistory.uh.edu/topic_display.cfm?tcid=104
-    - [Watch] Coal, steam and the Industrial Revolution (Crash Course video) https://www.youtube.com/watch?v=zhL5DCizj5c
+    - [Watch] Coal, steam and the Industrial Revolution (Crash Course video) https://www.youtube.com/watch?v=zhL5DCizj5c [set for HW5.3.C]
   5.3.B Early factories and how work changed: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/sources.html#5.3.B
     - [Read] Cotton and the industrial age (Global Trade Magazine) https://www.globaltrademag.com/how-cotton-became-the-fabric-of-the-industrial-age/
     - [Explore] Work at home before factories (Spartacus Educational) https://spartacus-educational.com/TEXdomestic.htm
@@ -117,21 +119,21 @@ UNIT 3 EXTERNAL SOURCES
 5.4 The second industrial revolution
   5.4.A New inventions: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/sources.html#5.4.A
     - [Read] How the telegraph changed things (Library of Congress) https://www.loc.gov/collections/samuel-morse-papers/articles-and-essays/collection-highlights/impact-of-the-telegraph/
-    - [Read] Who invented the car? (Live Science) https://www.livescience.com/37538-who-invented-the-car.html
+    - [Read] Who invented the car? (Live Science) https://www.livescience.com/37538-who-invented-the-car.html [set for HW5.4.A–B]
     - [Read] The history of steel (Popular Mechanics) https://www.popularmechanics.com/technology/infrastructure/a20722505/history-of-steel/
   5.4.B Industry goes global: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/sources.html#5.4.B
-    - [Read] Japan’s industrial revolution (Nippon.com) https://www.nippon.com/en/articles/-/12675
     - [Read] Japan: a meteoric rise (Tom Kemp) https://users.wfu.edu/watts/japanMeteor.html
     - [Original source] Sergei Witte advises the Tsar (1899) (Why Russia needed industry) https://pages.uoregon.edu/kimball/wtt.on.ekn.htm
     - [Explore] Germany and Britain: the numbers (Our World in Data chart) https://ourworldindata.org/grapher/maddison-data-gdp-per-capita-in-2011us-single-benchmark?time=1876..1905&country=DEU+GBR
   5.4.C Transport and communication: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/sources.html#5.4.C
-    - [Watch] How trains standardised time (TED-Ed video) https://ed.ted.com/lessons/how-did-trains-standardize-time-in-the-united-states-william-heuisler
+    - [Watch] How trains standardised time (TED-Ed video) https://ed.ted.com/lessons/how-did-trains-standardize-time-in-the-united-states-william-heuisler [set for HW5.4.C]
     - [Watch] The first underground railway (TED-Ed video) https://ed.ted.com/lessons/how-the-world-s-first-subway-system-was-built-christian-wolmar
     - [Read] Could a train drive you mad? (Atlas Obscura) https://www.atlasobscura.com/articles/railway-madness-victorian-trains
     - [Read] The railway across Siberia (Vox) https://www.vox.com/world/2016/10/5/13167966/100th-anniversary-trans-siberian-railway-google-doodle
 
 5.5 Imperial expansion
   5.5.A Why empires grew again: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/sources.html#5.5.A
+    - [Read] Motives and Means of Imperialism (OpenStax textbook, section 9.2) https://openstax.org/books/world-history-volume-2/pages/9-2-motives-and-means-of-imperialism [set for HW5.5.A]
     - [Explore] Civilisation and barbarism (MIT: American and European cartoons, 1898 to 1902) https://visualizingcultures.mit.edu/civilization_and_barbarism/index.html
     - [Original source] Jules Ferry defends French colonies (1884) (Fordham Sourcebook) https://sourcebooks.fordham.edu/mod/1884ferry.asp
   5.5.B Land empires grow and shrink: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/sources.html#5.5.B
@@ -141,13 +143,13 @@ UNIT 3 EXTERNAL SOURCES
     - [Watch] The Boxer Rebellion (PBS video) https://www.pbslearningmedia.org/resource/boxer-rebellion-story-of-china/boxer-rebellion-story-of-china/
     - [Original source] The Balkan crisis (1908) (Magazine cover) https://upload.wikimedia.org/wikipedia/commons/1/16/Le_Petit_Journal_Balkan_Crisis_%281908%29.jpg
   5.5.C Control without colonies in Latin America: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/sources.html#5.5.C
-    - [Read] Economic imperialism in Latin America (OER Project article) https://www.oerproject.com/OER-Materials/OER-Media/HTML-Articles/AP-World-History/Unit6/Economic-Imperialism-in-Latin-America
+    - [Read] Economic imperialism in Latin America (OER Project article) https://www.oerproject.com/OER-Materials/OER-Media/HTML-Articles/AP-World-History/Unit6/Economic-Imperialism-in-Latin-America [set for HW5.5.B–C]
 
 5.6 Reactions to imperialism
   5.6.A Fighting back: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/sources.html#5.6.A
     - [Original source] The Defence of Rorke’s Drift (1879) (A painting. Whose side does it show?) https://www.artgallery.nsw.gov.au/collection/works/735/
     - [Original source] Commissioner Lin writes to Queen Victoria (1839) (Fordham Sourcebook) https://sourcebooks.fordham.edu/mod/1839lin2.asp
-    - [Original source] The people of Canton against the English (1842) (Fordham Sourcebook) https://sourcebooks.fordham.edu/mod/1842canton.asp
+    - [Original source] The people of Canton against the English (1842) (Fordham Sourcebook) https://sourcebooks.fordham.edu/mod/1842canton.asp [set for HW5.6.A–C]
     - [Original source] An account of the Boxer Rebellion (1900) (Fei Ch’i-hao, Fordham Sourcebook) https://sourcebooks.fordham.edu/mod/1900Fei-boxers.asp
   5.6.B Self-rule: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/sources.html#5.6.B
     - [Read] How Canada became a Dominion (Canadian Museum of History) https://www.historymuseum.ca/teachers-zone/stories-of-confederation/from-charlottetown-to-london/british-north-america-act-1867/
@@ -168,7 +170,22 @@ UNIT 3 EXTERNAL SOURCES
     - [Read] Trade unions in Britain (Striking Women) https://www.striking-women.org/module/rights-and-responsibilities/claiming-rights-role-trade-unions-uk
   5.7.C Migration: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/sources.html#5.7.C
     - [Read] The “coolie” trade (Gale Review article on Chinese workers) https://review.gale.com/2022/09/13/the-rise-and-fall-of-chinese-indentured-labour/
-    - [Read] Japanese Brazilians (Al Jazeera feature) https://www.aljazeera.com/indepth/features/2014/06/japanese-brazilians-celebrate-mixed-heritage-201461795341638309.html
+    - [Read] Japanese Brazilians (Al Jazeera feature) https://www.aljazeera.com/indepth/features/2014/06/japanese-brazilians-celebrate-mixed-heritage-201461795341638309.html [set for HW5.7.A–C]
 
-HOMEWORK
-- HW5.1.B-C: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.1.B-C
+HOMEWORK (Unit 3, matches pacing guide v0.15)
+- HW5.1.B–C: Atlantic rivalry and tensions | marked /10 | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.1.B-C
+- HW5.2.A–C: Effects of the Atlantic Revolutions | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.2.A-C
+- HW5.3.A–B: Why industry began in Britain | marked /10 | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.3.A-B
+- HW5.3.C: Industrialisation spreads | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.3.C
+- HW5.4.A–B: The second industrial revolution | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.4.A-B
+- HW5.4.C: Old and new industry | marked /10 | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.4.C
+- HW5.1–5.4 recall: Facts you can use without sources | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.1-5.4-recall
+- HW5.1–5.4 revision: Revise 5.1 to 5.4 | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.1-5.4-revision
+- HW5.5.A: New imperialism | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.5.A
+- HW5.5.B–C: Forms of imperialism | marked /10 | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.5.B-C
+- HW5.6.A–C: Reactions to imperialism | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.6.A-C
+- HW5.7.A–C: Effects of industrialisation | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.7.A-C
+- HW5.3–5.7 recall: Facts from 5.3 to 5.7 | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.3-5.7-recall
+- HW5.5–5.7 revision: Revise 5.5 to 5.7 | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.5-5.7-revision
+- HW5.1–5.7 revision: Revise Unit 3 | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.1-5.7-revision
+- HW5.1–5.7 readiness: Get ready to write | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.1-5.7-readiness

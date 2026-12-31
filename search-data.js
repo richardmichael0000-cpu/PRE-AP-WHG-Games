@@ -192,12 +192,6 @@ const DATA=[
 "5.4 5.4.A New inventions The second industrial revolution"
 ],
 [
-"Japan’s industrial revolution",
-"Read, 5.4.B. Nippon.com",
-"https://www.nippon.com/en/articles/-/12675",
-"5.4 5.4.B Industry goes global The second industrial revolution"
-],
-[
 "Japan: a meteoric rise",
 "Read, 5.4.B. Tom Kemp",
 "https://users.wfu.edu/watts/japanMeteor.html",
@@ -745,92 +739,272 @@ const DATA=[
 ],
 [
 "5.1 Causes of revolutions",
-"Course map. Reason, authority, privilege. Skill: Source interrogation",
-"map.html#unit-3",
+"Roadmap. Reason, authority, privilege. Skill: Source interrogation",
+"roadmap.html#unit-3",
 ""
 ],
 [
 "5.2 Effects of revolutions",
-"Course map. Rights, liberalism, political change. Skill: Evidence-based explanation",
-"map.html#unit-3",
+"Roadmap. Rights, liberalism, political change. Skill: Evidence-based explanation",
+"roadmap.html#unit-3",
 ""
 ],
 [
 "5.3 First Industrial Revolution",
-"Course map. Capitalism, production, labour. Skill: Analytical writing",
-"map.html#unit-3",
+"Roadmap. Capitalism, production, labour. Skill: Analytical writing",
+"roadmap.html#unit-3",
 ""
 ],
 [
 "5.4 Second Industrial Revolution",
-"Course map. Technology, global markets. Skill: Continuity and change",
-"map.html#unit-3",
+"Roadmap. Technology, global markets. Skill: Continuity and change",
+"roadmap.html#unit-3",
 ""
 ],
 [
 "5.5 Imperial expansion",
-"Course map. Imperialism, economic dependency. Skill: Argument development",
-"map.html#unit-3",
+"Roadmap. Imperialism, economic dependency. Skill: Argument development",
+"roadmap.html#unit-3",
 ""
 ],
 [
 "5.6 Reactions to imperialism",
-"Course map. Resistance, modernisation. Skill: Essay construction",
-"map.html#unit-3",
+"Roadmap. Resistance, modernisation. Skill: Essay construction",
+"roadmap.html#unit-3",
 ""
 ],
 [
 "5.7 Consequences of industrialisation",
-"Course map. Class, migration, socialism. Skill: Independent extended writing",
-"map.html#unit-3",
+"Roadmap. Class, migration, socialism. Skill: Independent extended writing",
+"roadmap.html#unit-3",
 ""
 ],
 [
 "6.1 World War I",
-"Course map. Nationalism, alliances, sovereignty. Skill: Causal explanation",
-"map.html#unit-4",
+"Roadmap. Nationalism, alliances, sovereignty. Skill: Causal explanation",
+"roadmap.html#unit-4",
 ""
 ],
 [
 "6.2 Revolutions in Mexico, Russia and China",
-"Course map. Revolution, reform, ideology. Skill: Comparison",
-"map.html#unit-4",
+"Roadmap. Revolution, reform, ideology. Skill: Comparison",
+"roadmap.html#unit-4",
 ""
 ],
 [
 "6.3 Economy and state between the wars",
-"Course map. Economic crisis, fascism, militarism. Skill: Judging importance",
-"map.html#unit-4",
+"Roadmap. Economic crisis, fascism, militarism. Skill: Judging importance",
+"roadmap.html#unit-4",
 ""
 ],
 [
 "6.4 World War II and the end of empires",
-"Course map. Human rights, decolonisation. Skill: Context across regions",
-"map.html#unit-4",
+"Roadmap. Human rights, decolonisation. Skill: Context across regions",
+"roadmap.html#unit-4",
 ""
 ],
 [
 "6.5 A global Cold War",
-"Course map. Ideology, containment, non-alignment. Skill: Qualified claims",
-"map.html#unit-4",
+"Roadmap. Ideology, containment, non-alignment. Skill: Qualified claims",
+"roadmap.html#unit-4",
 ""
 ],
 [
 "6.6 Foundations of globalisation",
-"Course map. Neoliberalism, global institutions. Skill: Multi-paragraph argument",
-"map.html#unit-4",
+"Roadmap. Neoliberalism, global institutions. Skill: Multi-paragraph argument",
+"roadmap.html#unit-4",
 ""
 ],
 [
 "6.7 Impact of globalisation",
-"Course map. Environment, inequality, interdependence. Skill: Full independent essay",
-"map.html#unit-4",
+"Roadmap. Environment, inequality, interdependence. Skill: Full independent essay",
+"roadmap.html#unit-4",
 ""
 ],
 [
-"HW5.1.B–C: Imperial rivalry and social tensions",
+"Motives and Means of Imperialism",
+"Read, 5.5.A. OpenStax textbook, section 9.2",
+"https://openstax.org/books/world-history-volume-2/pages/9-2-motives-and-means-of-imperialism",
+"5.5 5.5.A Why empires grew again Imperial expansion"
+],
+[
+"5.1 Causes of the Atlantic Revolutions",
+"Course map, Unit 3. Enlightenment ideas; Rivalry between empires; Unequal societies",
+"map.html#unit-3",
+"Causation"
+],
+[
+"5.2 Effects of the Atlantic Revolutions",
+"Course map, Unit 3. New states in the Americas; France in revolution; Reform movements",
+"map.html#unit-3",
+"Causation"
+],
+[
+"5.3 The first industrial revolution",
+"Course map, Unit 3. Why Britain first; Early factories and how work changed; How industry spread",
+"map.html#unit-3",
+"Causation"
+],
+[
+"5.4 The second industrial revolution",
+"Course map, Unit 3. New inventions; Industry goes global; Transport and communication",
+"map.html#unit-3",
+"Continuity and change"
+],
+[
+"5.5 Imperial expansion",
+"Course map, Unit 3. Why empires grew again; Land empires grow and shrink; Control without colonies in Latin America",
+"map.html#unit-3",
+"Continuity and change"
+],
+[
+"5.6 Reactions to imperialism",
+"Course map, Unit 3. Fighting back; Self-rule; Reform and modernise",
+"map.html#unit-3",
+"Comparison"
+],
+[
+"5.7 Consequences of industrialisation",
+"Course map, Unit 3. Daily life and society; Political responses; Migration",
+"map.html#unit-3",
+"Causation"
+],
+[
+"6.1 World War I",
+"Course map, Unit 4. Global origins; War fronts and home fronts; The peace settlement",
+"map.html#unit-4",
+"Causation"
+],
+[
+"6.2 Revolutions in Mexico, Russia and China",
+"Course map, Unit 4. Mexico; Russia and Stalinism; China",
+"map.html#unit-4",
+"Comparison"
+],
+[
+"6.3 Economy and state between the wars",
+"Course map, Unit 4. The Depression; Fascist states in Europe; Militarism in Japan",
+"map.html#unit-4",
+"Causation"
+],
+[
+"6.4 World War II and the decline of empires",
+"Course map, Unit 4. The road to war; The human tragedies of the war; Decolonisation",
+"map.html#unit-4",
+"Causation"
+],
+[
+"6.5 A global Cold War",
+"Course map, Unit 4. In the developed world; In the developing world; The end of the Cold War",
+"map.html#unit-4",
+"Comparison"
+],
+[
+"6.6 Foundations of globalisation",
+"Course map, Unit 4. Free markets and global institutions; New economies and the Pacific; Information and transport",
+"map.html#unit-4",
+"Causation"
+],
+[
+"6.7 Impact of globalisation",
+"Course map, Unit 4. The environment; Inequality; Reactions to globalisation",
+"map.html#unit-4",
+"Causation"
+],
+[
+"HW5.1.B–C: Atlantic rivalry and tensions",
 "Homework",
 "homework.html#HW5.1.B-C",
-"homework"
+"homework 5.1"
+],
+[
+"HW5.2.A–C: Effects of the Atlantic Revolutions",
+"Homework",
+"homework.html#HW5.2.A-C",
+"homework 5.2"
+],
+[
+"HW5.3.A–B: Why industry began in Britain",
+"Homework",
+"homework.html#HW5.3.A-B",
+"homework 5.3"
+],
+[
+"HW5.3.C: Industrialisation spreads",
+"Homework",
+"homework.html#HW5.3.C",
+"homework 5.3"
+],
+[
+"HW5.4.A–B: The second industrial revolution",
+"Homework",
+"homework.html#HW5.4.A-B",
+"homework 5.4"
+],
+[
+"HW5.4.C: Old and new industry",
+"Homework",
+"homework.html#HW5.4.C",
+"homework 5.4"
+],
+[
+"HW5.1–5.4 recall: Facts you can use without sources",
+"Homework",
+"homework.html#HW5.1-5.4-recall",
+"homework CP1"
+],
+[
+"HW5.1–5.4 revision: Revise 5.1 to 5.4",
+"Homework",
+"homework.html#HW5.1-5.4-revision",
+"homework CP1"
+],
+[
+"HW5.5.A: New imperialism",
+"Homework",
+"homework.html#HW5.5.A",
+"homework 5.5"
+],
+[
+"HW5.5.B–C: Forms of imperialism",
+"Homework",
+"homework.html#HW5.5.B-C",
+"homework 5.5"
+],
+[
+"HW5.6.A–C: Reactions to imperialism",
+"Homework",
+"homework.html#HW5.6.A-C",
+"homework 5.6"
+],
+[
+"HW5.7.A–C: Effects of industrialisation",
+"Homework",
+"homework.html#HW5.7.A-C",
+"homework 5.7"
+],
+[
+"HW5.3–5.7 recall: Facts from 5.3 to 5.7",
+"Homework",
+"homework.html#HW5.3-5.7-recall",
+"homework CP2"
+],
+[
+"HW5.5–5.7 revision: Revise 5.5 to 5.7",
+"Homework",
+"homework.html#HW5.5-5.7-revision",
+"homework CP2"
+],
+[
+"HW5.1–5.7 revision: Revise Unit 3",
+"Homework",
+"homework.html#HW5.1-5.7-revision",
+"homework PT"
+],
+[
+"HW5.1–5.7 readiness: Get ready to write",
+"Homework",
+"homework.html#HW5.1-5.7-readiness",
+"homework PT"
 ]
 ];
