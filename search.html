@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Search | World History and Geography</title><meta name="description" content="Find a topic, a word, a marking code, a tool or a source."><link rel="stylesheet" href="site.css"></head><body class="kn"><a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Main"><a class="n" href="index.html">World History and Geography</a><a href="map.html">Course map</a><a href="sources.html">Sources</a><a href="words.html">Words</a><a href="tools.html">Historians’ Tools</a><a href="codes.html">Marking codes</a><a href="homework.html">Homework</a><a href="search.html" aria-current=page>Search</a></nav>
+<header class="top"><h1>Search</h1><p>Find a topic, a word, a marking code, a tool or a source.</p></header>
+<main id="main">
+<form id="f" role="search" style="margin:28px 0"><label for="q"><strong>Search a topic, word, code or tool</strong></label><br><input id="q" type="search" autocomplete="off" style="font:inherit;font-size:22px;padding:12px 14px;border:3px solid #000;width:min(100%,560px);margin-top:8px"></form><p id="n" role="status"></p><ul class="l" id="r"></ul><noscript><p>Search needs JavaScript. Use the menu instead.</p></noscript>
+<script src="search-data.js"></script><script>{const q=document.getElementById('q'),r=document.getElementById('r'),n=document.getElementById('n'),N=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").toLowerCase();
+const go=()=>{const w=N(q.value).split(/\s+/).filter(Boolean);r.replaceChildren();if(!w.length){n.textContent='';return}
+const h=DATA.map(d=>{const t=N(d[0]),a=N(d.join(' '));return[w.every(x=>a.includes(x))?1+w.filter(x=>t.includes(x)).length+3*w.filter(x=>t.split(/[^a-z0-9.]+/).includes(x)).length:0,d]}).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]);
+n.textContent=h.length?h.length+(h.length==1?' result':' results'):'Nothing found. Try one word, or a topic number such as 5.3.';
+for(const[,d]of h){const l=document.createElement('li'),a=document.createElement('a'),t=document.createElement('span'),s=document.createElement('span'),b=document.createElement('b'),i=document.createElement('i');a.href=d[2];if(/^http/.test(d[2])){a.target='_blank';a.rel='noopener'}t.className='t';t.textContent=/^http/.test(d[2])?'Website':'This site';b.textContent=d[0];i.textContent=d[1];s.append(b,i);a.append(t,s);l.append(a);r.append(l)}};
+q.value=new URLSearchParams(location.search).get('q')||'';q.addEventListener('input',go);document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();go()});go();q.focus()}</script>
+</main>
+<footer><p>A class website for Grade 9 students. Links open other people’s websites, which we do not control. Pre-AP is a registered trademark of College Board, which did not make this website and does not endorse it.</p></footer></body></html>
