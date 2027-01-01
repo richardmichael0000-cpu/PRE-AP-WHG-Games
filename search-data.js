@@ -92,7 +92,7 @@ const DATA=[
 [
 "Declaration of the Rights of Woman (1791)",
 "Original source, 5.2.C. Olympe de Gouges replies to the men of 1789",
-"https://sourcebooks.web.fordham.edu/mod/1791degouge1.asp",
+"https://pressbooks.nvcc.edu/eng255/chapter/the-rights-of-woman-olympe-de-gouges/",
 "5.2 5.2.C Reform movements Effects of the Atlantic Revolutions"
 ],
 [
@@ -240,7 +240,7 @@ const DATA=[
 "5.5 5.5.A Why empires grew again Imperial expansion"
 ],
 [
-"Jules Ferry defends French colonies (1884)",
+"Jules Ferry defends French colonies (1885)",
 "Original source, 5.5.A. Fordham Sourcebook",
 "https://sourcebooks.fordham.edu/mod/1884ferry.asp",
 "5.5 5.5.A Why empires grew again Imperial expansion"

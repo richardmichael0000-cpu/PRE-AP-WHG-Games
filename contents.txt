@@ -8,6 +8,27 @@ RULES
 - Link to a topic with its Essential Knowledge code, for example https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/sources.html#5.1.B
 - Colours: blue is knowledge, magenta is skills, yellow is work students must do (homework, checkpoints, performance tasks).
 - Homework is named by its EK code, for example HW5.1.B-C.
+- Every Unit 3 topic has one claim or question. Lessons and homework collect evidence for it. Use this wording exactly.
+
+UNIT 3 CLAIMS AND QUESTIONS
+- 5.1 Claim: The Atlantic Revolutions happened because rulers raised taxes.
+    Lesson question: How did Enlightenment ideas challenge established authority?
+    Lesson question: Which mattered most: taxes, ideas or social privilege?
+- 5.2 Question: How much did the Atlantic Revolutions change Western societies and governments?
+    Lesson question: What changed after the revolutions, and for whom?
+- 5.3 Claim: New inventions caused the first industrial revolution.
+    Lesson question: Why did industrialisation begin in Britain? Were inventions enough?
+    Lesson question: Why did industry spread to some places before others?
+- 5.4 Claim: The second industrial revolution was more of the same, not something new.
+    Lesson question: What was new about the second industrial revolution?
+    Lesson question: How did transport and communications change the world economy?
+- 5.5 Question: How new was the “new imperialism” of the late 1800s, compared with earlier empires?
+    Lesson question: What drove the new imperialism?
+    Lesson question: Can a country control another without ruling it?
+- 5.6 Question: How similar were people’s responses to imperialism?
+    Lesson question: How did responses to imperialism differ, and why?
+- 5.7 Question: How much did industrialisation change society, politics and where people lived?
+    Lesson question: Which changed most: society, politics or where people lived?
 
 PAGES
 - Front page: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/index.html
@@ -96,7 +117,7 @@ UNIT 3 EXTERNAL SOURCES
     - [Original source] Napoleon on France in 1804 (His own account) https://history.hanover.edu/texts/NAPOLEON.html
     - [Explore] Napoleon and propaganda (OpenLearn, The Open University) https://www.open.edu/openlearn/history-the-arts/history-art/napoleonic-paintings/content-section-2.3
   5.2.C Reform movements: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/sources.html#5.2.C
-    - [Original source] Declaration of the Rights of Woman (1791) (Olympe de Gouges replies to the men of 1789) https://sourcebooks.web.fordham.edu/mod/1791degouge1.asp
+    - [Original source] Declaration of the Rights of Woman (1791) (Olympe de Gouges replies to the men of 1789) https://pressbooks.nvcc.edu/eng255/chapter/the-rights-of-woman-olympe-de-gouges/
 
 5.3 The first industrial revolution
   5.3.A Why Britain first: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/sources.html#5.3.A
@@ -135,7 +156,7 @@ UNIT 3 EXTERNAL SOURCES
   5.5.A Why empires grew again: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/sources.html#5.5.A
     - [Read] Motives and Means of Imperialism (OpenStax textbook, section 9.2) https://openstax.org/books/world-history-volume-2/pages/9-2-motives-and-means-of-imperialism [set for HW5.5.A]
     - [Explore] Civilisation and barbarism (MIT: American and European cartoons, 1898 to 1902) https://visualizingcultures.mit.edu/civilization_and_barbarism/index.html
-    - [Original source] Jules Ferry defends French colonies (1884) (Fordham Sourcebook) https://sourcebooks.fordham.edu/mod/1884ferry.asp
+    - [Original source] Jules Ferry defends French colonies (1885) (Fordham Sourcebook) https://sourcebooks.fordham.edu/mod/1884ferry.asp
   5.5.B Land empires grow and shrink: https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/sources.html#5.5.B
     - [Original source] China, the cake of kings (1898) (French cartoon) https://commons.wikimedia.org/wiki/File:China_imperialism_cartoon.jpg
     - [Original source] Bismarck’s after-dinner speech (1878) (Cartoon from Harper’s Weekly) https://etc.usf.edu/clipart/67500/67554/67554_bis_spee.htm
@@ -174,18 +195,60 @@ UNIT 3 EXTERNAL SOURCES
 
 HOMEWORK (Unit 3, matches pacing guide v0.15)
 - HW5.1.B–C: Atlantic rivalry and tensions | marked /10 | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.1.B-C
+    We are testing this claim: The Atlantic Revolutions happened because rulers raised taxes.
+    Your job: Find three reasons for revolution, with a fact for each. Then find one fact that supports the claim and one that challenges it.
+    Put it: Claim page 5.1, under Evidence for or Evidence against.
 - HW5.2.A–C: Effects of the Atlantic Revolutions | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.2.A-C
+    We are answering this question: How much did the Atlantic Revolutions change Western societies and governments?
+    Your job: Find one thing that changed and one thing that stayed the same, with a fact for each.
+    Put it: Question page 5.2, under Changed a lot or Changed little.
 - HW5.3.A–B: Why industry began in Britain | marked /10 | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.3.A-B
+    We are testing this claim: New inventions caused the first industrial revolution.
+    Your job: Find three facts that help explain why industry began in Britain. Ask: were inventions enough?
+    Put it: Claim page 5.3. Facts about inventions go under Evidence for. Other causes go under Evidence against.
 - HW5.3.C: Industrialisation spreads | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.3.C
+    We are testing this claim: New inventions caused the first industrial revolution.
+    Your job: Find where industry spread, and two reasons why.
+    Put it: Claim page 5.3. Inventions: Evidence for. Other reasons: Evidence against.
 - HW5.4.A–B: The second industrial revolution | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.4.A-B
+    We are testing this claim: The second industrial revolution was more of the same, not something new.
+    Your job: Find two things that were new in the second industrial revolution.
+    Put it: Claim page 5.4, under Evidence against, because they were new.
 - HW5.4.C: Old and new industry | marked /10 | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.4.C
+    We are testing this claim: The second industrial revolution was more of the same, not something new.
+    Your job: Find two changes and one continuity in transport and communications.
+    Put it: Claim page 5.4. Changes go under Evidence against. The continuity goes under Evidence for.
 - HW5.1–5.4 recall: Facts you can use without sources | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.1-5.4-recall
+    Preparing for: the timed practice in the next lesson.
+    Your job: Remember facts you can use without sources.
 - HW5.1–5.4 revision: Revise 5.1 to 5.4 | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.1-5.4-revision
+    Preparing for: Checkpoint 1.
+    Your job: Revise topics 5.1 to 5.4 and find your gaps.
 - HW5.5.A: New imperialism | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.5.A
+    We are answering this question: How new was the “new imperialism” of the late 1800s, compared with earlier empires?
+    Your job: Find one economic reason and one reason based on ideas for building empires.
+    Put it: Question page 5.5. Did earlier empires have the same reason? If yes, Continued. If no, New.
 - HW5.5.B–C: Forms of imperialism | marked /10 | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.5.B-C
+    We are answering this question: How new was the “new imperialism” of the late 1800s, compared with earlier empires?
+    Your job: Find one example of direct rule, one of economic control and one continuity from earlier empires.
+    Put it: Question page 5.5, under Continued or New.
 - HW5.6.A–C: Reactions to imperialism | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.6.A-C
+    We are answering this question: How similar were people’s responses to imperialism?
+    Your job: Find one example each of resistance, self-rule and reform, with a fact for each.
+    Put it: Question page 5.6. List all three. We will sort them into Similar and Different in class.
 - HW5.7.A–C: Effects of industrialisation | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.7.A-C
+    We are answering this question: How much did industrialisation change society, politics and where people lived?
+    Your job: Find two social effects, two political effects and one effect on where people lived.
+    Put it: Question page 5.7, under Social, Political or Demographic.
 - HW5.3–5.7 recall: Facts from 5.3 to 5.7 | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.3-5.7-recall
+    Preparing for: the timed practice essay in the next lesson.
+    Your job: Remember facts from topics 5.3 to 5.7 and re-read your essay plan.
 - HW5.5–5.7 revision: Revise 5.5 to 5.7 | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.5-5.7-revision
+    Preparing for: Checkpoint 2.
+    Your job: Revise topics 5.5 to 5.7 and find your gaps.
 - HW5.1–5.7 revision: Revise Unit 3 | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.1-5.7-revision
+    Preparing for: the Performance Task, Part 1.
+    Your job: Learn the timings and four facts from the unit.
 - HW5.1–5.7 readiness: Get ready to write | notebook check | https://richardmichael0000-cpu.github.io/PRE-AP-WHG-Games/homework.html#HW5.1-5.7-readiness
+    Preparing for: the Performance Task, Part 2.
+    Your job: Re-read your planning and reasoning notes.
